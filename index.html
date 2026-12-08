@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>初中地理命题专家 · 2022课标 × 2024新湘教版</title>
+<style>
+:root {
+  --navy: #1B4988; --blue: #2D74C4; --blue-soft: #EBF3FC; --bg: #F4F7FB;
+  --card: #FFFFFF; --border: #D5E0EE; --text: #1E293B; --muted: #5A6B82;
+  --green: #16805E; --green-bg: #EAF8F2; --red: #C83E37; --red-bg: #FDF1F0;
+  --radius: 10px; --shadow: 0 2px 10px rgba(27,73,136,0.06);
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "PingFang SC","Microsoft YaHei","Hiragino Sans GB",-apple-system,sans-serif; background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.6; }
+header { background: linear-gradient(135deg,#163C72 0%,#1B4988 60%,#2563AE 100%); color: #fff; padding: 0 24px; height: 60px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 12px rgba(15,38,74,.18); }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-logo { width: 34px; height: 34px; border-radius: 8px; background: rgba(255,255,255,.16); display: grid; place-items: center; font-weight: 700; font-size: 16px; }
+.brand h1 { margin: 0; font-size: 17px; font-weight: 700; }
+.brand .ver { font-size: 11px; background: rgba(255,255,255,.2); padding: 2px 8px; border-radius: 99px; }
+.top-actions { display: flex; align-items: center; gap: 8px; }
+.sync-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; padding: 5px 11px; border-radius: 99px; background: rgba(255,255,255,.14); color: #E4F0FF; cursor: pointer; }
+.sync-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ADE80; }
+.sync-dot.offline { background: #FBBF24; }
+.btn { border: 1px solid transparent; border-radius: 8px; padding: 7px 14px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all .15s; display: inline-flex; align-items: center; gap: 6px; font-family: inherit; text-decoration: none; }
+.btn-primary { background: var(--navy); color: #fff; }
+.btn-primary:hover { background: #143A6E; }
+.btn-blue { background: var(--blue); color: #fff; }
+.btn-blue:hover { background: #2160A8; }
+.btn-green { background: var(--green); color: #fff; }
+.btn-green:hover { background: #11684C; }
+.btn-outline { background: #fff; color: var(--navy); border-color: var(--border); }
+.btn-outline:hover { background: var(--blue-soft); border-color: var(--blue); }
+.btn-ghost { background: rgba(255,255,255,.14); color: #fff; border-color: rgba(255,255,255,.22); }
+.btn-ghost:hover { background: rgba(255,255,255,.24); }
+.btn-danger { background: var(--red-bg); color: var(--red); border-color: #F4C4C1; }
+.btn-sm { padding: 4px 10px; font-size: 12px; border-radius: 6px; }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+.nav-bar { background: #fff; border-bottom: 1px solid var(--border); padding: 0 24px; display: flex; gap: 6px; align-items: center; overflow-x: auto; }
+.nav-tab { padding: 12px 18px; font-size: 14px; font-weight: 600; color: var(--muted); border-bottom: 3px solid transparent; cursor: pointer; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.nav-tab.active { color: var(--navy); border-bottom-color: var(--navy); }
+.badge-count { background: var(--blue-soft); color: var(--navy); font-size: 11px; padding: 1px 7px; border-radius: 99px; font-weight: 700; }
+.container { max-width: 1440px; margin: 0 auto; padding: 20px 24px 40px; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+.studio-grid { display: grid; grid-template-columns: 440px 1fr; gap: 20px; align-items: start; }
+@media (max-width: 1080px) { .studio-grid { grid-template-columns: 1fr; } }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; }
+.card-title { font-size: 15px; font-weight: 700; color: var(--navy); margin: 0 0 14px; display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid #EBF1F8; gap: 8px; flex-wrap: wrap; }
+.field { margin-bottom: 14px; }
+.field label { display: block; font-size: 12.5px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+.field .hint { font-size: 11.5px; color: var(--muted); font-weight: 400; margin-left: 6px; }
+input[type="text"], input[type="password"], input[type="number"], select, textarea { width: 100%; border: 1px solid var(--border); border-radius: 7px; padding: 8px 11px; font-size: 13.5px; font-family: inherit; color: var(--text); background: #fff; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(45,116,196,.12); }
+textarea { resize: vertical; min-height: 92px; line-height: 1.55; }
+.seg-group { display: flex; gap: 6px; background: var(--bg); padding: 4px; border-radius: 8px; border: 1px solid var(--border); }
+.seg-btn { flex: 1; text-align: center; padding: 6px 10px; font-size: 12.5px; font-weight: 600; border-radius: 6px; cursor: pointer; color: var(--muted); border: none; background: transparent; }
+.seg-btn.active { background: var(--navy); color: #fff; }
+.chip-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { padding: 4px 10px; border-radius: 99px; font-size: 12px; cursor: pointer; background: var(--bg); border: 1px solid var(--border); color: var(--muted); user-select: none; }
+.chip.active { background: var(--blue-soft); border-color: var(--blue); color: var(--navy); font-weight: 600; }
+.kb-box { border: 1px solid var(--border); border-radius: 8px; max-height: 210px; overflow-y: auto; background: #FAFBFD; padding: 6px; }
+.kb-item { display: flex; align-items: flex-start; gap: 8px; padding: 6px 8px; border-radius: 6px; cursor: pointer; font-size: 12.2px; border-bottom: 1px dashed #E6EEF8; }
+.kb-item:hover { background: var(--blue-soft); }
+.kb-item input { width: auto; margin-top: 3px; }
+.kb-tag { display: inline-block; font-size: 10.5px; padding: 1px 6px; border-radius: 4px; background: #DCE8F7; color: var(--navy); font-weight: 700; margin-right: 4px; white-space: nowrap; }
+.selected-kb-bar { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.selected-kb-pill { background: var(--navy); color: #fff; font-size: 11.5px; padding: 3px 8px; border-radius: 6px; display: inline-flex; align-items: center; gap: 5px; }
+.selected-kb-pill .rm { cursor: pointer; opacity: .8; font-weight: 700; }
+.empty-state { text-align: center; padding: 60px 24px; color: var(--muted); }
+.empty-state h3 { color: var(--navy); margin: 0 0 8px; }
+.paper-box { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 20px 22px; }
+.mat-preview { font-family: "KaiTi","STKaiti","楷体",serif; font-size: 14.5px; line-height: 1.75; background: #FAFBFD; border-left: 4px solid var(--blue); padding: 12px 15px; border-radius: 0 8px 8px 0; margin-bottom: 10px; }
+.q-block { border: 1px solid #E2EAF4; border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; background: #fff; }
+.q-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+.q-stem { font-family: "SimSun","STSong","宋体",serif; font-weight: 700; font-size: 14.5px; line-height: 1.65; }
+.q-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; font-family: "SimSun","STSong","宋体",serif; font-size: 14px; }
+@media (max-width: 720px) { .q-opts { grid-template-columns: 1fr; } }
+.opt-cell { display: flex; align-items: center; gap: 6px; background: #FAFBFD; border: 1px solid #E6EEF8; border-radius: 6px; padding: 6px 9px; }
+.opt-cell input { border: none; background: transparent; padding: 2px; font-family: inherit; font-size: 13.5px; }
+.opt-len { font-size: 11px; color: var(--muted); white-space: nowrap; }
+.status-ok { background: var(--green-bg); color: var(--green); padding: 2px 8px; border-radius: 99px; font-size: 11.5px; font-weight: 700; }
+.status-warn { background: var(--red-bg); color: var(--red); padding: 2px 8px; border-radius: 99px; font-size: 11.5px; font-weight: 700; }
+.status-info { background: var(--blue-soft); color: var(--navy); padding: 2px 8px; border-radius: 99px; font-size: 11.5px; font-weight: 700; }
+.meta-panel { background: #F8FAFD; border: 1px solid #E2EAF4; border-radius: 8px; padding: 12px 14px; margin-top: 10px; font-size: 13px; }
+.meta-row { margin-bottom: 8px; }
+.meta-row:last-child { margin-bottom: 0; }
+.meta-lbl { font-weight: 700; color: var(--navy); margin-right: 6px; }
+.img-zone { border: 2px dashed #9BB7DA; border-radius: 10px; padding: 14px; background: #F6FAFF; margin: 12px 0; }
+.img-gallery { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+.img-thumb { position: relative; border: 1px solid var(--border); border-radius: 8px; padding: 6px; background: #fff; width: 220px; }
+.img-thumb img { width: 100%; height: 135px; object-fit: contain; display: block; background: #FAFBFD; border-radius: 4px; }
+.img-thumb input { margin-top: 6px; font-size: 12px; padding: 4px 6px; }
+.img-thumb .del-img { position: absolute; top: 4px; right: 4px; background: rgba(200,62,55,.9); color: #fff; border: none; border-radius: 50%; width: 22px; height: 22px; cursor: pointer; font-size: 12px; line-height: 22px; text-align: center; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.bank-list { display: flex; flex-direction: column; gap: 10px; }
+.bank-item { background: #fff; border: 1px solid var(--border); border-radius: 9px; padding: 13px 16px; display: flex; align-items: flex-start; gap: 12px; }
+.bank-item.selected { border-color: var(--navy); background: #F7FAFF; }
+.bank-main { flex: 1; min-width: 0; }
+.bank-title { font-weight: 700; color: var(--text); margin-bottom: 4px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.bank-snippet { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.modal-backdrop { position: fixed; inset: 0; background: rgba(15,30,58,.5); display: none; place-items: center; z-index: 100; padding: 16px; }
+.modal-backdrop.open { display: grid; }
+.modal { background: #fff; border-radius: 12px; width: 100%; max-width: 680px; max-height: 88vh; overflow-y: auto; padding: 22px 24px; box-shadow: 0 20px 50px rgba(0,0,0,.22); }
+.modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.modal-head h2 { margin: 0; font-size: 17px; color: var(--navy); }
+.close-x { background: none; border: none; font-size: 22px; cursor: pointer; color: var(--muted); }
+.toast { position: fixed; bottom: 24px; right: 24px; background: #1E293B; color: #fff; padding: 11px 18px; border-radius: 8px; font-size: 13.5px; z-index: 200; box-shadow: 0 8px 24px rgba(0,0,0,.2); display: none; max-width: 440px; }
+.toast.show { display: block; }
+.spinner { width: 15px; height: 15px; border: 2px solid rgba(255,255,255,.35); border-top-color: #fff; border-radius: 50%; animation: spin .7s linear infinite; display: inline-block; }
+@keyframes spin { to { transform: rotate(360deg); } }
+table.kb-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.kb-table th, table.kb-table td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+table.kb-table th { background: var(--navy); color: #fff; font-weight: 600; }
+table.kb-table tr:nth-child(even) { background: #F8FAFD; }
+.guide-box { background: #F8FAFD; border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; }
+.guide-box h3 { margin: 0 0 8px; color: var(--navy); font-size: 15px; }
+code { background: #E9F0F8; padding: 2px 6px; border-radius: 4px; font-size: 12.5px; color: #163C72; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="brand-logo">地</div>
+    <h1>初中地理命题专家</h1>
+    <span class="ver">v1.0 · 2022课标 × 2024新湘教版</span>
+  </div>
+  <div class="top-actions">
+    <div class="sync-pill" onclick="openModal('settingsModal')">
+      <span class="sync-dot offline" id="syncDot"></span>
+      <span id="syncStatusText">本地已保存 · 未配置云同步</span>
+    </div>
+    <button class="btn btn-ghost btn-sm" onclick="cloudPull()">⬇ 云端拉取</button>
+    <button class="btn btn-ghost btn-sm" onclick="cloudPush()">⬆ 云端同步</button>
+    <button class="btn btn-ghost btn-sm" onclick="openModal('settingsModal')">⚙ 模型与云端设置</button>
+  </div>
+</header>
+<div class="nav-bar">
+  <div class="nav-tab active" data-tab="studio" onclick="switchTab('studio')">✨ 智能命题与磨题</div>
+  <div class="nav-tab" data-tab="bank" onclick="switchTab('bank')">📚 云端题库与组卷导出 <span class="badge-count" id="bankCount">0</span></div>
+  <div class="nav-tab" data-tab="kb" onclick="switchTab('kb')">📖 2022课标 × 新湘教版对照 <span class="badge-count">70</span></div>
+  <div class="nav-tab" data-tab="deploy" onclick="switchTab('deploy')">☁ 零成本部署与更新指南</div>
+</div>
+<div class="container">
+  <div id="tab-studio" class="tab-panel active">
+    <div class="studio-grid">
+      <div class="card">
+        <div class="card-title">
+          <span>命题参数配置</span>
+          <button class="btn btn-outline btn-sm" onclick="loadDemoItem()">加载示范样例</button>
+        </div>
+        <div class="field">
+          <label>1. 题型选择</label>
+          <div class="seg-group">
+            <button class="seg-btn active" id="typeMcBtn" onclick="setQType('mc_group')">单选题组（2-3题）</button>
+            <button class="seg-btn" id="typeSaBtn" onclick="setQType('short_answer')">简答题（材料+图）</button>
+          </div>
+        </div>
+        <div class="field" id="mcCountField">
+          <label>题组题量 <span class="hint">由易到难，选项字数误差 ≤ ±1字，题干无（）</span></label>
+          <select id="mcCount">
+            <option value="2">2 道单选题（基础 → 进阶）</option>
+            <option value="3" selected>3 道单选题（易 → 中 → 难）</option>
+          </select>
+        </div>
+        <div class="field" id="saCountField" style="display:none;">
+          <label>小问数量 <span class="hint">3-5个梯度小问，按答案分点赋分（1分/2分）</span></label>
+          <select id="saCount">
+            <option value="3">3 个小问</option>
+            <option value="4" selected>4 个小问（推荐：描述→成因→措施→评价）</option>
+            <option value="5">5 个小问</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>2. 材料来源</label>
+          <div class="seg-group" style="margin-bottom:8px;">
+            <button class="seg-btn active" id="matUserBtn" onclick="setMatMode('user')">我输入材料</button>
+            <button class="seg-btn" id="matAiBtn" onclick="setMatMode('ai')">AI 找当年最新材料</button>
+          </div>
+          <div id="matUserBox">
+            <textarea id="userMaterial" placeholder="请粘贴地理新闻、科研报道、乡土案例或数据材料（可附原始链接）..."></textarea>
+          </div>
+          <div id="matAiBox" style="display:none;">
+            <div style="font-size:12px;color:var(--muted);margin-bottom:6px;">选择选材类型（可多选，AI将自动标注来源且不编造数据）：</div>
+            <div class="chip-wrap" id="topicChips" style="margin-bottom:8px;">
+              <span class="chip active" onclick="toggleChip(this)">国内国际大事</span>
+              <span class="chip active" onclick="toggleChip(this)">生产材料</span>
+              <span class="chip" onclick="toggleChip(this)">生活材料</span>
+              <span class="chip" onclick="toggleChip(this)">学术背景</span>
+              <span class="chip" onclick="toggleChip(this)">文化背景</span>
+            </div>
+            <input type="text" id="aiTopicHint" placeholder="可选：输入期望主题/区域/年份（如：2026南极科考、新疆农业、乡土交通）">
+          </div>
+        </div>
+        <div class="field">
+          <label>3. 对应 2022 地理课标 <span class="hint">排序按第一条主考查课标</span></label>
+          <div class="seg-group" style="margin-bottom:8px;">
+            <button class="seg-btn active" id="kbAutoBtn" onclick="setKbMode('auto')">AI 自动匹配课标</button>
+            <button class="seg-btn" id="kbManualBtn" onclick="setKbMode('manual')">我手动指定课标</button>
+          </div>
+          <div id="kbManualBox" style="display:none;">
+            <input type="text" id="kbSearch" placeholder="搜索课标关键词/年级/章节..." oninput="renderKbPicker()" style="margin-bottom:6px;">
+            <div class="kb-box" id="kbPickerList"></div>
+            <div class="selected-kb-bar" id="selectedKbBar"></div>
+          </div>
+        </div>
+        <div class="field">
+          <label>4. 补充命题要求 <span class="hint">可选</span></label>
+          <input type="text" id="extraPrompt" placeholder="例：难度系数控制在0.65左右，最后一问设计开放性人地协调辨析">
+        </div>
+        <button class="btn btn-primary" id="genBtn" style="width:100%;justify-content:center;padding:11px;" onclick="generateQuestion()">✨ 开始 AI 专业命题</button>
+        <div style="font-size:11.5px;color:var(--muted);margin-top:8px;text-align:center;">
+          当前模型：<strong id="currentModelBadge">未配置（请先点右上角设置）</strong>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">
+          <span>试题预览与磨题精修</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" onclick="openClimateModal()">📊 生成气候统计图</button>
+            <button class="btn btn-green btn-sm" onclick="saveCurrentToBank()">💾 保存至题库</button>
+            <button class="btn btn-blue btn-sm" onclick="exportSingleDocx()">📄 导出本题 Word</button>
+          </div>
+        </div>
+        <div id="previewContainer">
+          <div class="empty-state">
+            <h3>准备就绪，开始命制高质量初中地理原创题</h3>
+            <p>在左侧输入材料（或让 AI 检索当年最新素材），点击「开始 AI 专业命题」即可生成。<br>
+            也可以先点击左上角 <strong>「加载示范样例」</strong>，立即体验选项字数校验、组卷网搜图、气候图绘制与标准 Word 导出。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="tab-bank" class="tab-panel">
+    <div class="card">
+      <div class="toolbar">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <input type="text" id="bankSearch" placeholder="搜索材料、题干、课标..." oninput="renderBank()" style="width:220px;">
+          <select id="bankGradeFilter" onchange="renderBank()" style="width:140px;">
+            <option value="">全部年级</option><option value="七年级上册">七年级上册</option><option value="七年级下册">七年级下册</option><option value="八年级上册">八年级上册</option><option value="八年级下册">八年级下册</option>
+          </select>
+          <select id="bankTypeFilter" onchange="renderBank()" style="width:130px;">
+            <option value="">全部题型</option><option value="mc_group">单选题组</option><option value="short_answer">简答题</option>
+          </select>
+          <button class="btn btn-outline btn-sm" onclick="toggleSelectAllBank()">全选 / 取消</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button class="btn btn-outline btn-sm" onclick="exportBankJson()">⬇ 备份 JSON</button>
+          <label class="btn btn-outline btn-sm" style="margin:0;">⬆ 导入 JSON <input type="file" accept=".json" onchange="importBankJson(event)" style="display:none;"></label>
+          <button class="btn btn-primary" onclick="openExportModal()">📄 组卷导出 Word（.docx）</button>
+        </div>
+      </div>
+      <div style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">
+        勾选题目后点击「组卷导出 Word」，将自动按 <strong>2024 新湘教版章节顺序（先七年级再八年级，按主考查课标）</strong> 排序，并输出 <strong>所有题目在前、答案解析在后</strong> 的单文件 Word。
+      </div>
+      <div class="bank-list" id="bankList"></div>
+    </div>
+  </div>
+  <div id="tab-kb" class="tab-panel">
+    <div class="card">
+      <div class="toolbar">
+        <div style="display:flex;gap:8px;align-items:center;">
+          <input type="text" id="kbTableSearch" placeholder="检索70条2022课标原文或新湘教版章节..." oninput="renderKbTable()" style="width:320px;">
+          <select id="kbBookFilter" onchange="renderKbTable()" style="width:150px;">
+            <option value="">全部册次</option><option value="七年级上册">七年级上册</option><option value="七年级下册">七年级下册</option><option value="八年级上册">八年级上册</option><option value="八年级下册">八年级下册</option>
+          </select>
+        </div>
+        <span style="font-size:12.5px;color:var(--muted);">数据来源：《义务教育地理课程标准（2022年版）》四、课程内容（全70条）</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="kb-table">
+          <thead><tr><th style="width:70px;">编号</th><th style="width:110px;">新湘教版册次</th><th style="width:185px;">对应章节</th><th style="width:140px;">课标主题</th><th>2022 课标【内容要求】原文</th><th style="width:90px;">操作</th></tr></thead>
+          <tbody id="kbTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div id="tab-deploy" class="tab-panel">
+    <div class="card">
+      <div class="card-title"><span>☁ 零服务器成本上线网址、更新版本与多设备云同步指南</span></div>
+      <div class="guide-box">
+        <h3>1. 上线网址有服务器成本吗？</h3>
+        <p style="margin:0;"><strong>完全 0 元！</strong>将本文件改名为 <code>index.html</code> 上传至 <strong>Cloudflare Pages</strong>、<strong>Vercel</strong> 或 <strong>GitHub Pages</strong>（个人版永久免费）即可获得个人专属网址，后续更新版本直接覆盖上传新版即可。</p>
+      </div>
+      <div class="guide-box">
+        <h3>2. 个人多设备云端同步（0 成本，任选其一）</h3>
+        <p style="margin:0 0 6px;"><strong>方式 A：GitHub Gist 私有同步（最简单，无需建表）</strong> — 在 GitHub 生成一个仅勾选 <code>gist</code> 权限的访问令牌，填入右上角设置，点击「⬆ 云端同步」即可；换设备填入同一令牌点击「⬇ 云端拉取」即可同步。</p>
+        <p style="margin:0;"><strong>方式 B：Supabase 免费云数据库</strong> — 在 supabase.com 新建免费项目，建表 <code>geo_bank (id text primary key, payload jsonb, updated_at timestamptz)</code> 并配置读/写策略后，在设置中填入项目 URL 与公钥即可。</p>
+      </div>
+      <div class="guide-box">
+        <h3>3. 简答题「组卷网找相似图」高效工作流</h3>
+        <p style="margin:0;">生成简答题后，配图区会自动给出检索词与「组卷网搜相似图」按钮；截图后回到本页按 <strong><code>Cmd+V / Ctrl+V</code></strong> 即可直接贴入题目并自动嵌入 Word；气温降水图可点「📊 生成气候统计图」一键绘制。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="settingsModal">
+  <div class="modal">
+    <div class="modal-head"><h2>⚙ 大模型与云端同步设置</h2><button class="close-x" onclick="closeModal('settingsModal')">×</button></div>
+    <div class="field">
+      <label>选择 AI 模型服务商（支持国内免费模型 & Gemini / GPT）</label>
+      <select id="cfgProvider" onchange="onProviderChange()">
+        <option value="zhipu">智谱 GLM（glm-4-flash 免费 + 支持联网搜材）</option>
+        <option value="qwen">通义千问 Qwen（阿里云百炼 + 支持联网搜材）</option>
+        <option value="deepseek">DeepSeek（deepseek-chat / reasoner）</option>
+        <option value="kimi">Kimi / Moonshot</option>
+        <option value="siliconflow">硅基流动 SiliconFlow（多款免费模型）</option>
+        <option value="gemini">Google Gemini（原生接口 + Google Search 联网）</option>
+        <option value="openai">OpenAI GPT（gpt-4o / gpt-4o-mini）</option>
+        <option value="custom">自定义 OpenAI 兼容接口 / 中转站</option>
+      </select>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div class="field"><label>模型名称（Model ID）</label><input type="text" id="cfgModel" placeholder="如：glm-4-flash 或 gemini-2.5-flash"></div>
+      <div class="field"><label>API 密钥（仅存于本地浏览器）</label><input type="password" id="cfgApiKey" placeholder="请粘贴服务商 API 密钥"></div>
+    </div>
+    <div class="field"><label>接口地址（Base URL）</label><input type="text" id="cfgBaseUrl"></div>
+    <div class="field" style="display:flex;align-items:center;gap:8px;">
+      <input type="checkbox" id="cfgWebSearch" checked style="width:auto;">
+      <label for="cfgWebSearch" style="margin:0;font-weight:600;">在“AI 找当年最新材料”模式下自动开启模型联网搜索</label>
+    </div>
+    <hr style="border:none;border-top:1px solid var(--border);margin:16px 0;">
+    <div class="field">
+      <label>个人多设备云端同步方式（0 成本）</label>
+      <select id="cfgCloudType" onchange="onCloudTypeChange()">
+        <option value="none">仅本地浏览器存储</option>
+        <option value="gist">GitHub Gist 私有同步（推荐）</option>
+        <option value="supabase">Supabase 免费云数据库</option>
+      </select>
+    </div>
+    <div id="cloudGistBox" style="display:none;">
+      <div class="field"><label>GitHub 个人访问令牌（gist 权限）</label><input type="password" id="cfgGistToken" placeholder="请粘贴访问令牌"></div>
+      <div class="field"><label>Gist ID <span class="hint">首次同步自动生成</span></label><input type="text" id="cfgGistId" placeholder="自动生成"></div>
+    </div>
+    <div id="cloudSupaBox" style="display:none;">
+      <div class="field"><label>Supabase Project URL</label><input type="text" id="cfgSupaUrl" placeholder="https://your-project.supabase.co"></div>
+      <div class="field"><label>Supabase Anon Public Key</label><input type="password" id="cfgSupaKey" placeholder="请粘贴项目公钥"></div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:18px;">
+      <button class="btn btn-outline" onclick="closeModal('settingsModal')">取消</button>
+      <button class="btn btn-primary" onclick="saveSettings()">保存设置</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="exportModal">
+  <div class="modal">
+    <div class="modal-head"><h2>📄 组卷并导出标准 Word（.docx）</h2><button class="close-x" onclick="closeModal('exportModal')">×</button></div>
+    <div class="field"><label>试卷主标题</label><input type="text" id="examTitle" value="初中地理学业水平模拟试题（2024新湘教版）"></div>
+    <div class="field"><label>副标题 / 命题说明栏</label><input type="text" id="examSub" value="依据《义务教育地理课程标准（2022年版）》命制 · 按新湘教版章节排序"></div>
+    <div style="background:var(--blue-soft);padding:10px 12px;border-radius:8px;font-size:12.5px;color:var(--navy);margin-bottom:14px;">
+      <strong>自动执行的 Word 排版规范：</strong><br>
+      • 排序：按 <strong>2024 新湘教版章节顺序</strong>（先七年级再八年级，按主考查课标）<br>
+      • 结构：<strong>单文件</strong>，所有题目在前，分页后所有参考答案、评分要点与命题说明在后<br>
+      • 格式：材料<strong>楷体五号</strong>、题目与选项<strong>宋体五号</strong>、<strong>1.5倍行距</strong>、题目<strong>加粗</strong>、选择题题干后<strong>无（）</strong>
+    </div>
+    <div id="exportSummary" style="font-size:13px;margin-bottom:14px;"></div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;">
+      <button class="btn btn-outline" onclick="closeModal('exportModal')">取消</button>
+      <button class="btn btn-primary" onclick="confirmExportBankDocx()">立即生成并下载 .docx</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="climateModal">
+  <div class="modal" style="max-width:740px;">
+    <div class="modal-head"><h2>📊 标准地理气候统计图生成器</h2><button class="close-x" onclick="closeModal('climateModal')">×</button></div>
+    <div class="field"><label>图名标题</label><input type="text" id="cliTitle" value="某地多年平均各月气温和降水量图" oninput="drawClimateChart()"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div class="field"><label>1-12月平均气温（℃，逗号分隔）</label><input type="text" id="cliTemp" value="-5,-2,5,13,20,25,27,26,21,14,5,-3" oninput="drawClimateChart()"></div>
+      <div class="field"><label>1-12月平均降水量（mm，逗号分隔）</label><input type="text" id="cliRain" value="5,8,15,28,45,82,165,148,60,25,10,4" oninput="drawClimateChart()"></div>
+    </div>
+    <div style="text-align:center;background:#FAFBFD;border:1px solid var(--border);border-radius:8px;padding:10px;">
+      <canvas id="climateCanvas" width="660" height="360" style="max-width:100%;height:auto;"></canvas>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
+      <button class="btn btn-outline" onclick="closeModal('climateModal')">关闭</button>
+      <button class="btn btn-green" onclick="insertClimateChartToCurrent()">插入到当前题目配图</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script>
+const STANDARDS = [{"id": "KB-63", "order": 101, "book": "七年级上册", "chapter": "第一章 让我们走进地理", "theme": "(三)地理工具与地理实践", "sub": "(2) 地 图", "text": "在地图上辨别方向，判读经度和纬度，量算距离，识别图例所表示的地理事物或现象，并描述地理事物或现象的空间分布特征。"}, {"id": "KB-65", "order": 101, "book": "七年级上册", "chapter": "第一章 让我们走进地理", "theme": "(三)地理工具与地理实践", "sub": "(2) 地 图", "text": "根据需要选择适用的地图，查找所需要的地理信息，养成使用地图的习惯。"}, {"id": "KB-66", "order": 101, "book": "七年级上册", "chapter": "第一章 让我们走进地理", "theme": "(三)地理工具与地理实践", "sub": "(2) 地 图", "text": "结合生活实例，描述数字地图和卫星导航系统给人们生活带来的便捷。"}, {"id": "KB-67", "order": 101, "book": "七年级上册", "chapter": "第一章 让我们走进地理", "theme": "(三)地理工具与地理实践", "sub": "(2) 地 图", "text": "结合实例，描述数字地图在城市管理、资源调查、灾害监测等方面的应用。"}, {"id": "KB-01", "order": 102, "book": "七年级上册", "chapter": "第二章 认识地球", "theme": "主题一 地球的宇宙环境", "sub": "1. 地球在宇宙中", "text": "结合科学故事、史实材料等，说出人类对地球形状的认识过程，使用数据、类比等方式描述地球的大小。"}, {"id": "KB-02", "order": 102, "book": "七年级上册", "chapter": "第二章 认识地球", "theme": "主题一 地球的宇宙环境", "sub": "1. 地球在宇宙中", "text": "运用图片、影视资料以及数字技术等手段，描述地球的宇宙环境、地球在太阳系中的位置，认识地球是人类唯一的家园。"}, {"id": "KB-03", "order": 102, "book": "七年级上册", "chapter": "第二章 认识地球", "theme": "主题一 地球的宇宙环境", "sub": "2. 太空探索", "text": "结合图片、影视资料等，描述探月工程、火星探测以及空间站建设等人类太空探索的进展与意义。"}, {"id": "KB-04", "order": 102, "book": "七年级上册", "chapter": "第二章 认识地球", "theme": "主题一 地球的宇宙环境", "sub": "2. 太空探索", "text": "收集中国航天及太空观测发展的相关材料，举例说出中国太空探索的成就。"}, {"id": "KB-05", "order": 102, "book": "七年级上册", "chapter": "第二章 认识地球", "theme": "主题二 地球的运动", "sub": "1.地球自转", "text": "运用地球仪或软件，演示地球的自转运动，说出地球的自转方向、周期。"}, {"id": "KB-06", "order": 102, "book": "七年级上册", "chapter": "第二章 认识地球", "theme": "主题二 地球的运动", "sub": "1.地球自转", "text": "结合实例，说出地球自转产生的主要自然现象及其对人们生产生活的影响。"}, {"id": "KB-07", "order": 102, "book": "七年级上册", "chapter": "第二章 认识地球", "theme": "主题二 地球的运动", "sub": "2. 地球公转", "text": "运用模型或软件，演示地球的公转运动，说出地球的公转方向、周期。"}, {"id": "KB-08", "order": 102, "book": "七年级上册", "chapter": "第二章 认识地球", "theme": "主题二 地球的运动", "sub": "2. 地球公转", "text": "结合实例，说出地球公转产生的主要自然现象及其对人们生产生活的影响。"}, {"id": "KB-60", "order": 102, "book": "七年级上册", "chapter": "第二章 认识地球", "theme": "(三)地理工具与地理实践", "sub": "(1)地球仪", "text": "观察地球仪，并用简易材料制作地球仪模型。"}, {"id": "KB-61", "order": 102, "book": "七年级上册", "chapter": "第二章 认识地球", "theme": "(三)地理工具与地理实践", "sub": "(1)地球仪", "text": "在地球仪上识别经线和纬线，说出经度和纬度的分布规律；用经纬度描述某一地理事物或现象所在地的位置。"}, {"id": "KB-62", "order": 102, "book": "七年级上册", "chapter": "第二章 认识地球", "theme": "(三)地理工具与地理实践", "sub": "(1)地球仪", "text": "在地球仪上识别两极、赤道、南北回归线、南北极圈、本初子午线等，说出划分南北半球、东西半球的依据。"}, {"id": "KB-09", "order": 103, "book": "七年级上册", "chapter": "第三章 地球的面貌", "theme": "主题三 地球的表层", "sub": "(1) 陆地和海洋", "text": "阅读世界地图，描述世界海陆分布状况，说出七大洲、四大洋的分布。"}, {"id": "KB-10", "order": 103, "book": "七年级上册", "chapter": "第三章 地球的面貌", "theme": "主题三 地球的表层", "sub": "(1) 陆地和海洋", "text": "通过阅读地形图、图像，观看影视资料，观察地形模型或实地考察等，区别山地、丘陵、高原、平原、盆地的形态特征。"}, {"id": "KB-11", "order": 103, "book": "七年级上册", "chapter": "第三章 地球的面貌", "theme": "主题三 地球的表层", "sub": "(1) 陆地和海洋", "text": "在世界地形图上指出陆地主要地形和海底主要地形的分布，观察地形分布大势。"}, {"id": "KB-12", "order": 103, "book": "七年级上册", "chapter": "第三章 地球的面貌", "theme": "主题三 地球的表层", "sub": "(1) 陆地和海洋", "text": "结合实例，说明海洋和陆地处于不断的运动变化之中；说出板块构造学说的基本观点，并解释世界火山、地震带的分布与板块运动的关系。"}, {"id": "KB-13", "order": 103, "book": "七年级上册", "chapter": "第三章 地球的面貌", "theme": "主题三 地球的表层", "sub": "(1) 陆地和海洋", "text": "结合实例，说出海洋对人们生产生活的影响。"}, {"id": "KB-64", "order": 103, "book": "七年级上册", "chapter": "第三章 地球的面貌", "theme": "(三)地理工具与地理实践", "sub": "(2) 地 图", "text": "结合地形观察，说出等高线地形图、分层设色地形图表示地形的方法；在地形图上识别一些基本地形。"}, {"id": "KB-20", "order": 104, "book": "七年级上册", "chapter": "第四章 世界的居民与文化", "theme": "主题三 地球的表层", "sub": "(1)居民与文化", "text": "运用地图和相关资料，描述并简要归纳世界人口数量变化和人口空间分布特点。"}, {"id": "KB-21", "order": 104, "book": "七年级上册", "chapter": "第四章 世界的居民与文化", "theme": "主题三 地球的表层", "sub": "(1)居民与文化", "text": "通过阅读图像、观看视频或实地考察等，描述城镇与乡村的景观特征及其变化。"}, {"id": "KB-22", "order": 104, "book": "七年级上册", "chapter": "第四章 世界的居民与文化", "theme": "主题三 地球的表层", "sub": "(1)居民与文化", "text": "运用反映人种、语言、宗教、习俗等内容的图文资料，描述世界文化的丰富多彩，树立尊重世界文化多样性的意识。"}, {"id": "KB-14", "order": 105, "book": "七年级上册", "chapter": "第五章 世界的气候", "theme": "主题三 地球的表层", "sub": "(2)天气与气候", "text": "收看天气预报节目，识别常见的天气符号，模拟播报天气。"}, {"id": "KB-15", "order": 105, "book": "七年级上册", "chapter": "第五章 世界的气候", "theme": "主题三 地球的表层", "sub": "(2)天气与气候", "text": "阅读世界年平均气温和1月、7月平均气温分布图，描述和简要归纳世界气温分布特点。"}, {"id": "KB-16", "order": 105, "book": "七年级上册", "chapter": "第五章 世界的气候", "theme": "主题三 地球的表层", "sub": "(2)天气与气候", "text": "阅读世界年降水量分布图，描述和简要归纳世界降水分布特点。"}, {"id": "KB-17", "order": 105, "book": "七年级上册", "chapter": "第五章 世界的气候", "theme": "主题三 地球的表层", "sub": "(2)天气与气候", "text": "阅读某地区气温、降水数据资料，并据此绘制气温曲线图和降水量柱状图，说出气温与降水量随时间变化的特点。"}, {"id": "KB-18", "order": 105, "book": "七年级上册", "chapter": "第五章 世界的气候", "theme": "主题三 地球的表层", "sub": "(2)天气与气候", "text": "阅读世界气候类型分布图，描述世界主要气候类型的分布特征；结合实例，说明纬度位置、海陆分布、地形等对气候的影响。"}, {"id": "KB-19", "order": 105, "book": "七年级上册", "chapter": "第五章 世界的气候", "theme": "主题三 地球的表层", "sub": "(2)天气与气候", "text": "结合实例，说明天气和气候对人们生产生活的影响。"}, {"id": "KB-23", "order": 106, "book": "七年级上册", "chapter": "第六章 世界的发展差异", "theme": "主题三 地球的表层", "sub": "(2)发展与合作", "text": "以某发达国家和某发展中国家为例，描述不同国家发展水平的差异。"}, {"id": "KB-24", "order": 106, "book": "七年级上册", "chapter": "第六章 世界的发展差异", "theme": "主题三 地球的表层", "sub": "(2)发展与合作", "text": "结合实例，说明交通运输在全球经济发展中的重要作用。"}, {"id": "KB-25", "order": 106, "book": "七年级上册", "chapter": "第六章 世界的发展差异", "theme": "主题三 地球的表层", "sub": "(2)发展与合作", "text": "结合实例，说明加强国际合作的重要意义。"}, {"id": "KB-26", "order": 201, "book": "七年级下册", "chapter": "第七章 认识大洲", "theme": "主题四 认识世界", "sub": "1. 认识大洲", "text": "运用地图和相关资料，描述某大洲的地理位置，并依据大洲地理位置特点，判断大洲所处热量带和降水的空间分布概况。"}, {"id": "KB-27", "order": 201, "book": "七年级下册", "chapter": "第七章 认识大洲", "theme": "主题四 认识世界", "sub": "1. 认识大洲", "text": "运用地图和相关资料，简要归纳某大洲的地形、气候、人口、经济等地理特征。"}, {"id": "KB-28", "order": 202, "book": "七年级下册", "chapter": "第八章 了解地区", "theme": "主题四 认识世界", "sub": "2. 认识地区", "text": "运用地图和相关资料，描述某地区的地理位置，简要归纳自然地理特征，说明该特征对当地人们生产生活的影响。"}, {"id": "KB-29", "order": 202, "book": "七年级下册", "chapter": "第八章 了解地区", "theme": "主题四 认识世界", "sub": "2. 认识地区", "text": "以某地区的一种自然资源为例，说出该资源在当地的分布状况、对外输出地区以及对当地乃至世界的重要意义。"}, {"id": "KB-30", "order": 202, "book": "七年级下册", "chapter": "第八章 了解地区", "theme": "主题四 认识世界", "sub": "2. 认识地区", "text": "结合实例，说明某地区发展旅游业的优势。"}, {"id": "KB-31", "order": 202, "book": "七年级下册", "chapter": "第八章 了解地区", "theme": "主题四 认识世界", "sub": "2. 认识地区", "text": "根据南极、北极地区自然地理环境的特殊性，说明开展极地科学考察和保护极地环境的重要性。"}, {"id": "KB-32", "order": 203, "book": "七年级下册", "chapter": "第九章 走近国家", "theme": "主题四 认识世界", "sub": "3. 认识国家", "text": "运用地图和相关资料，说出某国家的地理位置、范围、领土构成和首都；选择与该国地理位置差异明显的国家，比较它们纬度位置和海陆位置的差异。"}, {"id": "KB-33", "order": 203, "book": "七年级下册", "chapter": "第九章 走近国家", "theme": "主题四 认识世界", "sub": "3. 认识国家", "text": "运用地图和相关资料，描述某国家突出的自然地理特征。"}, {"id": "KB-34", "order": 203, "book": "七年级下册", "chapter": "第九章 走近国家", "theme": "主题四 认识世界", "sub": "3. 认识国家", "text": "运用地图和相关资料，说出某国家人文地理主要特点及其与自然地理环境的联系。"}, {"id": "KB-35", "order": 203, "book": "七年级下册", "chapter": "第九章 走近国家", "theme": "主题四 认识世界", "sub": "3. 认识国家", "text": "运用地图和相关资料，联系某国家的自然地理环境特点，结合实例简要分析该国因地制宜发展经济的途径。"}, {"id": "KB-36", "order": 203, "book": "七年级下册", "chapter": "第九章 走近国家", "theme": "主题四 认识世界", "sub": "3. 认识国家", "text": "运用地图和相关资料，简要分析某国家在资源开发、环境保护方面的经验和教训。"}, {"id": "KB-37", "order": 203, "book": "七年级下册", "chapter": "第九章 走近国家", "theme": "主题四 认识世界", "sub": "3. 认识国家", "text": "结合实例，简要说明一个国家对某地自然环境的改造活动对其他地方自然环境的影响。"}, {"id": "KB-38", "order": 203, "book": "七年级下册", "chapter": "第九章 走近国家", "theme": "主题四 认识世界", "sub": "3. 认识国家", "text": "结合某国家的实例，简要说明该国家与其他国家在经济社会等方面的联系及其意义。"}, {"id": "KB-39", "order": 301, "book": "八年级上册", "chapter": "第一章 中国的疆域与人口", "theme": "主题五 认识中国", "sub": "1.认识中国全貌", "text": "运用地图，描述中国的地理位置与疆域特征，说明南海诸岛是中国领土的组成部分，钓鱼岛及其附属岛屿是中国固有领土，增强国家版图意识与海洋权益意识。"}, {"id": "KB-40", "order": 301, "book": "八年级上册", "chapter": "第一章 中国的疆域与人口", "theme": "主题五 认识中国", "sub": "1.认识中国全貌", "text": "运用中国行政区划图，识别34个省级行政区，记住它们的简称和行政中心。"}, {"id": "KB-43", "order": 301, "book": "八年级上册", "chapter": "第一章 中国的疆域与人口", "theme": "主题五 认识中国", "sub": "1.认识中国全貌", "text": "运用地图和相关资料，描述中国人口的基本状况和变化。"}, {"id": "KB-44", "order": 301, "book": "八年级上册", "chapter": "第一章 中国的疆域与人口", "theme": "主题五 认识中国", "sub": "1.认识中国全貌", "text": "运用地图和相关资料，简要归纳中国的民族分布特点，树立中华民族共同体意识。"}, {"id": "KB-41", "order": 302, "book": "八年级上册", "chapter": "第二章 中国的自然环境", "theme": "主题五 认识中国", "sub": "1.认识中国全貌", "text": "运用地图和相关资料，简要归纳中国地形、气候、河湖等的特征；简要分析影响中国气候的主要因素。"}, {"id": "KB-42", "order": 302, "book": "八年级上册", "chapter": "第二章 中国的自然环境", "theme": "主题五 认识中国", "sub": "1.认识中国全貌", "text": "运用地图和相关资料，描述长江、黄河的特点，举例说明其对经济发展和人们生活的影响。"}, {"id": "KB-48", "order": 302, "book": "八年级上册", "chapter": "第二章 中国的自然环境", "theme": "主题五 认识中国", "sub": "1.认识中国全貌", "text": "运用地图和相关资料，描述中国主要的自然灾害和环境问题；针对某一自然灾害或环境问题提出合理的防治建议；掌握一定的气象灾害和地质灾害的安全防护技能。"}, {"id": "KB-45", "order": 303, "book": "八年级上册", "chapter": "第三章 中国的自然资源", "theme": "主题五 认识中国", "sub": "1.认识中国全貌", "text": "运用地图和相关资料，描述中国水资源、土地资源、矿产资源和海洋资源等自然资源的主要特征，举例说明自然资源与人们生产生活的关系，认识开发、利用、保护自然资源的重要意义。"}, {"id": "KB-46", "order": 304, "book": "八年级上册", "chapter": "第四章 中国的主要产业", "theme": "主题五 认识中国", "sub": "1.认识中国全貌", "text": "借助地图和相关资料，举例描述中国农业、工业等生产活动的分布，并用实例说明科学技术在产业发展中的重要作用。"}, {"id": "KB-47", "order": 304, "book": "八年级上册", "chapter": "第四章 中国的主要产业", "theme": "主题五 认识中国", "sub": "1.认识中国全貌", "text": "运用地图和相关资料，说明中国交通运输线的分布特征，以及高速公路、高速铁路的快速发展对人们生产生活的影响。"}, {"id": "KB-49", "order": 401, "book": "八年级下册", "chapter": "第五章 中国的地域差异", "theme": "主题五 认识中国", "sub": "2. 认识分区", "text": "运用地图、图像等资料，说明秦岭—淮河等重要自然地理界线在地理分区中的意义。"}, {"id": "KB-50", "order": 401, "book": "八年级下册", "chapter": "第五章 中国的地域差异", "theme": "主题五 认识中国", "sub": "2. 认识分区", "text": "运用地图和相关资料，说出某区域的地理位置和自然地理特征，说明自然条件对该区域经济社会发展的影响，认识因地制宜的重要性。"}, {"id": "KB-52", "order": 402, "book": "八年级下册", "chapter": "第六章 认识区域：位置与分布", "theme": "主题五 认识中国", "sub": "2. 认识分区", "text": "运用地图和相关资料，描述某区域城乡分布和变化，推测该区域城乡发展图景。"}, {"id": "KB-51", "order": 403, "book": "八年级下册", "chapter": "第七章 认识区域：联系与差异", "theme": "主题五 认识中国", "sub": "2. 认识分区", "text": "结合实例，描述不同区域的差异，说明区域联系和协同发展对经济社会发展的意义。"}, {"id": "KB-55", "order": 403, "book": "八年级下册", "chapter": "第七章 认识区域：联系与差异", "theme": "主题五 认识中国", "sub": "2. 认识分区", "text": "运用地图和相关资料，说明香港、澳门的自然地理、历史文化传统和经济建设特点，以及港澳与内地经济发展的相互促进作用，增强区域联系的意识。"}, {"id": "KB-53", "order": 404, "book": "八年级下册", "chapter": "第八章 认识区域：环境与发展", "theme": "主题五 认识中国", "sub": "2. 认识分区", "text": "进行野外考察或运用相关资料，说明自然环境与地方文化景观之间的关系。"}, {"id": "KB-54", "order": 404, "book": "八年级下册", "chapter": "第八章 认识区域：环境与发展", "theme": "主题五 认识中国", "sub": "2. 认识分区", "text": "运用地图和相关资料，说明北京的自然地理特点、历史文化传统和城市建设成就，认识首都职能。"}, {"id": "KB-56", "order": 404, "book": "八年级下册", "chapter": "第八章 认识区域：环境与发展", "theme": "主题五 认识中国", "sub": "2. 认识分区", "text": "运用地图和相关资料，说明台湾的自然地理、历史文化传统和经济建设特点，认识台湾自古以来就是中国不可分割的领土，以及促进海峡两岸经济社会融合发展的意义。"}, {"id": "KB-57", "order": 405, "book": "八年级下册", "chapter": "第九章 认识家乡与地理实践", "theme": "主题五 认识中国", "sub": "3.认识家乡", "text": "进行野外考察并利用图文资料，描述家乡典型的自然与人文地理事物和现象，归纳家乡地理环境的特点，举例说明其形成过程及原因。"}, {"id": "KB-58", "order": 405, "book": "八年级下册", "chapter": "第九章 认识家乡与地理实践", "theme": "主题五 认识中国", "sub": "3.认识家乡", "text": "与他人交流各自对家乡的看法并说明理由，感悟人们在不同体验和感知背景下对家乡形成的不同看法。"}, {"id": "KB-59", "order": 405, "book": "八年级下册", "chapter": "第九章 认识家乡与地理实践", "theme": "主题五 认识中国", "sub": "3.认识家乡", "text": "举例说明家乡环境及生产发展给当地居民生活带来的影响和变化，并尝试用绿色发展理念，对家乡的发展规划提出合理建议，增强热爱家乡、建设家乡的意识。"}, {"id": "KB-68", "order": 405, "book": "八年级下册", "chapter": "第九章 认识家乡与地理实践", "theme": "(三)地理工具与地理实践", "sub": "2.地理实践", "text": "设计简单的实验方案，利用模拟、虚拟等方式开展地理实验。"}, {"id": "KB-69", "order": 405, "book": "八年级下册", "chapter": "第九章 认识家乡与地理实践", "theme": "(三)地理工具与地理实践", "sub": "2.地理实践", "text": "设计简单的调查方案，利用问卷、访谈等形式进行社会调查。"}, {"id": "KB-70", "order": 405, "book": "八年级下册", "chapter": "第九章 认识家乡与地理实践", "theme": "(三)地理工具与地理实践", "sub": "2.地理实践", "text": "设计简单的考察方案，利用工具进行观察、观测等野外考察。"}];
+const STANDARD_MAP = Object.fromEntries(STANDARDS.map(s => [s.id, s]));
+
+const PROVIDER_PRESETS = {
+  zhipu:       { url: "https://open.bigmodel.cn/api/paas/v4/chat/completions", model: "glm-4-flash" },
+  qwen:        { url: "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions", model: "qwen-plus" },
+  deepseek:    { url: "https://api.deepseek.com/chat/completions", model: "deepseek-chat" },
+  kimi:        { url: "https://api.moonshot.cn/v1/chat/completions", model: "moonshot-v1-8k" },
+  siliconflow: { url: "https://api.siliconflow.cn/v1/chat/completions", model: "Qwen/Qwen2.5-7B-Instruct" },
+  gemini:      { url: "https://generativelanguage.googleapis.com/v1beta", model: "gemini-2.5-flash" },
+  openai:      { url: "https://api.openai.com/v1/chat/completions", model: "gpt-4o-mini" },
+  custom:      { url: "https://your-proxy-domain/v1/chat/completions", model: "gpt-4o-mini" }
+};
+
+let state = {
+  qType: "mc_group", matMode: "user", kbMode: "auto", selectedKbIds: [],
+  currentItem: null, bank: [], selectedBankIds: new Set(),
+  settings: {
+    provider: "zhipu", model: "glm-4-flash", apiKey: "",
+    baseUrl: PROVIDER_PRESETS.zhipu.url, webSearch: true,
+    cloudType: "none", gistToken: "", gistId: "", supaUrl: "", supaKey: ""
+  }
+};
+
+function init() {
+  try {
+    const savedCfg = localStorage.getItem("geo_pro_settings_v1");
+    if (savedCfg) state.settings = { ...state.settings, ...JSON.parse(savedCfg) };
+    const savedBank = localStorage.getItem("geo_pro_bank_v1");
+    if (savedBank) state.bank = JSON.parse(savedBank);
+  } catch (e) { console.error(e); }
+  syncSettingsUI(); renderKbPicker(); renderKbTable(); renderBank(); updateHeaderBadges();
+  window.addEventListener("paste", (e) => {
+    if (!state.currentItem) return;
+    const items = e.clipboardData && e.clipboardData.items;
+    if (!items) return;
+    for (const it of items) {
+      if (it.type.indexOf("image") !== -1) { addImageFileToCurrent(it.getAsFile()); e.preventDefault(); break; }
+    }
+  });
+}
+function saveLocalBank() { localStorage.setItem("geo_pro_bank_v1", JSON.stringify(state.bank)); updateHeaderBadges(); }
+function toast(msg, ms = 3200) {
+  const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show");
+  clearTimeout(window._toastTimer); window._toastTimer = setTimeout(() => el.classList.remove("show"), ms);
+}
+function switchTab(name) {
+  document.querySelectorAll(".nav-tab").forEach(t => t.classList.toggle("active", t.dataset.tab === name));
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + name));
+  if (name === "bank") renderBank();
+}
+function openModal(id) { document.getElementById(id).classList.add("open"); if (id === "climateModal") drawClimateChart(); }
+function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+function syncSettingsUI() {
+  const s = state.settings;
+  document.getElementById("cfgProvider").value = s.provider;
+  document.getElementById("cfgModel").value = s.model;
+  document.getElementById("cfgApiKey").value = s.apiKey;
+  document.getElementById("cfgBaseUrl").value = s.baseUrl;
+  document.getElementById("cfgWebSearch").checked = !!s.webSearch;
+  document.getElementById("cfgCloudType").value = s.cloudType;
+  document.getElementById("cfgGistToken").value = s.gistToken;
+  document.getElementById("cfgGistId").value = s.gistId;
+  document.getElementById("cfgSupaUrl").value = s.supaUrl;
+  document.getElementById("cfgSupaKey").value = s.supaKey;
+  onCloudTypeChange();
+}
+function onProviderChange() {
+  const p = document.getElementById("cfgProvider").value;
+  if (PROVIDER_PRESETS[p]) {
+    document.getElementById("cfgBaseUrl").value = PROVIDER_PRESETS[p].url;
+    document.getElementById("cfgModel").value = PROVIDER_PRESETS[p].model;
+  }
+}
+function onCloudTypeChange() {
+  const ct = document.getElementById("cfgCloudType").value;
+  document.getElementById("cloudGistBox").style.display = ct === "gist" ? "block" : "none";
+  document.getElementById("cloudSupaBox").style.display = ct === "supabase" ? "block" : "none";
+}
+function saveSettings() {
+  state.settings = {
+    provider: document.getElementById("cfgProvider").value,
+    model: document.getElementById("cfgModel").value.trim(),
+    apiKey: document.getElementById("cfgApiKey").value.trim(),
+    baseUrl: document.getElementById("cfgBaseUrl").value.trim(),
+    webSearch: document.getElementById("cfgWebSearch").checked,
+    cloudType: document.getElementById("cfgCloudType").value,
+    gistToken: document.getElementById("cfgGistToken").value.trim(),
+    gistId: document.getElementById("cfgGistId").value.trim(),
+    supaUrl: document.getElementById("cfgSupaUrl").value.trim().replace(/\/$/, ""),
+    supaKey: document.getElementById("cfgSupaKey").value.trim()
+  };
+  localStorage.setItem("geo_pro_settings_v1", JSON.stringify(state.settings));
+  updateHeaderBadges(); closeModal("settingsModal"); toast("设置已保存到本地浏览器");
+}
+function updateHeaderBadges() {
+  document.getElementById("bankCount").textContent = state.bank.length;
+  const s = state.settings;
+  document.getElementById("currentModelBadge").textContent = s.apiKey ? `${s.provider.toUpperCase()} / ${s.model}` : "未填写 API 密钥（点击右上角设置）";
+  const dot = document.getElementById("syncDot"), txt = document.getElementById("syncStatusText");
+  if (s.cloudType === "gist" && s.gistToken) { dot.classList.remove("offline"); txt.textContent = "GitHub Gist 云同步就绪"; }
+  else if (s.cloudType === "supabase" && s.supaUrl && s.supaKey) { dot.classList.remove("offline"); txt.textContent = "Supabase 云同步就绪"; }
+  else { dot.classList.add("offline"); txt.textContent = "本地已保存 · 未配置云同步"; }
+}
+function setQType(t) {
+  state.qType = t;
+  document.getElementById("typeMcBtn").classList.toggle("active", t === "mc_group");
+  document.getElementById("typeSaBtn").classList.toggle("active", t === "short_answer");
+  document.getElementById("mcCountField").style.display = t === "mc_group" ? "block" : "none";
+  document.getElementById("saCountField").style.display = t === "short_answer" ? "block" : "none";
+}
+function setMatMode(m) {
+  state.matMode = m;
+  document.getElementById("matUserBtn").classList.toggle("active", m === "user");
+  document.getElementById("matAiBtn").classList.toggle("active", m === "ai");
+  document.getElementById("matUserBox").style.display = m === "user" ? "block" : "none";
+  document.getElementById("matAiBox").style.display = m === "ai" ? "block" : "none";
+}
+function setKbMode(m) {
+  state.kbMode = m;
+  document.getElementById("kbAutoBtn").classList.toggle("active", m === "auto");
+  document.getElementById("kbManualBtn").classList.toggle("active", m === "manual");
+  document.getElementById("kbManualBox").style.display = m === "manual" ? "block" : "none";
+}
+function toggleChip(el) { el.classList.toggle("active"); }
+function renderKbPicker() {
+  const q = (document.getElementById("kbSearch").value || "").trim().toLowerCase();
+  const list = STANDARDS.filter(s => !q || s.text.toLowerCase().includes(q) || s.chapter.toLowerCase().includes(q) || s.book.toLowerCase().includes(q) || s.id.toLowerCase().includes(q));
+  document.getElementById("kbPickerList").innerHTML = list.map(s => {
+    const chk = state.selectedKbIds.includes(s.id) ? "checked" : "";
+    return `<label class="kb-item"><input type="checkbox" ${chk} onchange="toggleKbId('${s.id}')"><div><span class="kb-tag">${s.book} · ${s.chapter.split(' ')[0]}</span><strong>${s.id}</strong> ${escapeHtml(s.text)}</div></label>`;
+  }).join("");
+  renderSelectedKbBar();
+}
+function toggleKbId(id) {
+  const i = state.selectedKbIds.indexOf(id);
+  if (i >= 0) state.selectedKbIds.splice(i, 1); else state.selectedKbIds.push(id);
+  renderSelectedKbBar();
+}
+function renderSelectedKbBar() {
+  document.getElementById("selectedKbBar").innerHTML = state.selectedKbIds.map((id, idx) => {
+    const s = STANDARD_MAP[id];
+    return `<span class="selected-kb-pill">${idx === 0 ? "★主课标 " : ""}${id} (${s.book.slice(0,2)}${s.chapter.split(' ')[0]}) <span class="rm" onclick="toggleKbId('${id}');renderKbPicker()">×</span></span>`;
+  }).join("");
+}
+function renderKbTable() {
+  const q = (document.getElementById("kbTableSearch").value || "").trim().toLowerCase();
+  const bk = document.getElementById("kbBookFilter").value;
+  const rows = STANDARDS.filter(s => (!bk || s.book === bk) && (!q || s.text.toLowerCase().includes(q) || s.chapter.toLowerCase().includes(q) || s.theme.toLowerCase().includes(q)));
+  document.getElementById("kbTableBody").innerHTML = rows.map(s => `<tr><td><strong>${s.id}</strong></td><td>${s.book}</td><td>${escapeHtml(s.chapter)}</td><td>${escapeHtml(s.theme)}</td><td>${escapeHtml(s.text)}</td><td><button class="btn btn-outline btn-sm" onclick="useStandardToCreate('${s.id}')">去命题</button></td></tr>`).join("");
+}
+function useStandardToCreate(id) {
+  setKbMode("manual"); if (!state.selectedKbIds.includes(id)) state.selectedKbIds.unshift(id);
+  renderKbPicker(); switchTab("studio"); toast(`已选中主考查课标 ${id}`);
+}
+async function callAI(systemPrompt, userPrompt, useSearch = false) {
+  const s = state.settings;
+  if (!s.apiKey) { openModal("settingsModal"); throw new Error("请先在右上角设置中填写 API 密钥"); }
+  if (s.provider === "gemini") {
+    const url = `${s.baseUrl.replace(/\/$/, "")}/models/${encodeURIComponent(s.model)}:generateContent`;
+    const body = { system_instruction: { parts: [{ text: systemPrompt }] }, contents: [{ role: "user", parts: [{ text: userPrompt }] }], generationConfig: { temperature: 0.55 } };
+    if (useSearch && s.webSearch) body.tools = [{ google_search: {} }];
+    const resp = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": s.apiKey }, body: JSON.stringify(body) });
+    if (!resp.ok) throw new Error(`Gemini 接口错误 (${resp.status}): ${await resp.text()}`);
+    const data = await resp.json();
+    const txt = data.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("\n") || "";
+    if (!txt) throw new Error("Gemini 返回内容为空");
+    return txt;
+  } else {
+    const body = { model: s.model, messages: [{ role: "system", content: systemPrompt }, { role: "user", content: userPrompt }], temperature: 0.55 };
+    if (useSearch && s.webSearch) {
+      if (s.provider === "zhipu") body.tools = [{ type: "web_search", web_search: { enable: true, search_result: true } }];
+      else if (s.provider === "qwen") body.enable_search = true;
+    }
+    const headers = { "Content-Type": "application/json", "Authorization": "Bearer " + s.apiKey };
+    const resp = await fetch(s.baseUrl, { method: "POST", headers, body: JSON.stringify(body) });
+    if (!resp.ok) throw new Error(`模型接口错误 (${resp.status}): ${await resp.text()}`);
+    const data = await resp.json();
+    const txt = data.choices?.[0]?.message?.content || "";
+    if (!txt) throw new Error("模型返回内容为空");
+    return txt;
+  }
+}
+
+function parseJsonFromAI(raw) {
+  let clean = raw.trim();
+  const fenced = clean.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  if (fenced) clean = fenced[1].trim();
+  const start = clean.indexOf("{"), end = clean.lastIndexOf("}");
+  if (start >= 0 && end > start) clean = clean.slice(start, end + 1);
+  return JSON.parse(clean);
+}
+
+function buildSystemPrompt() {
+  const kbCompact = STANDARDS.map(s => `${s.id}[${s.book}-${s.chapter}]: ${s.text}`).join("\n");
+  return `你是初中地理命题专家，精通义务教育地理课程标准（2022年版）与2024新湘教版教材。
+要求：
+1. 严禁编造数据；数据不确定时明确标注“【数据待核实】”，并标注真实来源机构和链接。
+2. 从下方70条2022课标中精准匹配对应课标ID，第1个为主考查课标（primaryStandardId）。
+3. 单选题组：2-3道由易到难；背景全放在题前材料中，题干不出现新材料、末尾无括号；四项字数（不含标点）误差≤1字。
+4. 简答题：材料+图（提供配图建议和组卷网检索词），3-5个梯度小问；评分要点按答案分点赋分（每点1分或2分）。
+5. 仅输出合法JSON。
+课标库：
+${kbCompact}`;
+}
+
+async function generateQuestion() {
+  const btn = document.getElementById("genBtn");
+  const isMc = state.qType === "mc_group";
+  const count = isMc ? parseInt(document.getElementById("mcCount").value) : parseInt(document.getElementById("saCount").value);
+  const useSearch = (state.matMode === "ai");
+  let matInstruction = "";
+  if (state.matMode === "user") {
+    const uMat = document.getElementById("userMaterial").value.trim();
+    if (!uMat) { toast("请先输入命题材料，或切换为“AI 找当年最新材料”"); return; }
+    matInstruction = `用户材料：\n${uMat}\n请精炼加工为规范中考地理题前材料（150-260字）。`;
+  } else {
+    const chips = [...document.querySelectorAll("#topicChips .chip.active")].map(c => c.textContent).join("、") || "国内国际大事、生产生活材料";
+    const hint = document.getElementById("aiTopicHint").value.trim();
+    matInstruction = `请结合当年（2026年或近一年）真实地理热点选材，侧重：${chips}。${hint ? "方向：" + hint + "。" : ""}标注权威来源与链接；不确定数据标注【数据待核实】。`;
+  }
+  const kbInstruction = (state.kbMode === "manual" && state.selectedKbIds.length > 0)
+    ? `指定课标（第一条为主课标）：${state.selectedKbIds.join(", ")}。`
+    : `自动从70条课标中匹配1-3条，最核心的放primaryStandardId。`;
+  const extra = document.getElementById("extraPrompt").value.trim();
+  const schema = isMc
+    ? `{"type":"mc_group","title":"","primaryStandardId":"KB-XX","standardIds":["KB-XX"],"material":"","sourceName":"","sourceUrl":"","dataVerification":"","questions":[{"difficulty":"易/中/难","stem":"","options":{"A":"","B":"","C":"","D":""},"answer":"A","scoring":"答对得2分，答错或不答得0分。","explanation":"","target":"","designIntent":""}]}`
+    : `{"type":"short_answer","title":"","primaryStandardId":"KB-XX","standardIds":["KB-XX"],"material":"","figureSuggestion":"","imageKeywords":["关键词1","关键词2"],"sourceName":"","sourceUrl":"","dataVerification":"","subQuestions":[{"difficulty":"基础/核心/应用/升华","score":4,"stem":"","answer":"","scoring":"每点2分，共4分","target":"","designIntent":""}]}`;
+  const userPrompt = `${matInstruction}\n${kbInstruction}\n${extra ? "补充要求：" + extra + "\n" : ""}命制1组${isMc ? count + "道单选题组" : count + "小问简答题"}，严格按此JSON结构输出：\n${schema}`;
+  btn.disabled = true; btn.innerHTML = `<span class="spinner"></span> 正在深度命题与课标匹配...`;
+  try {
+    const raw = await callAI(buildSystemPrompt(), userPrompt, useSearch);
+    const obj = parseJsonFromAI(raw);
+    obj.id = "Q_" + Date.now(); obj.createdAt = new Date().toISOString(); obj.images = obj.images || [];
+    if (obj.type === "mc_group" && Array.isArray(obj.questions)) obj.questions.forEach(q => { q.stem = stripTrailingParens(q.stem); });
+    if (!STANDARD_MAP[obj.primaryStandardId]) obj.primaryStandardId = (obj.standardIds && obj.standardIds.find(id => STANDARD_MAP[id])) || "KB-50";
+    state.currentItem = obj; renderPreview(); toast("命题生成完成！请检查字数校验与细节");
+  } catch (err) { console.error(err); toast("生成失败：" + err.message, 5500); }
+  finally { btn.disabled = false; btn.innerHTML = `✨ 开始 AI 专业命题`; }
+}
+function countEffectiveChars(str) { return !str ? 0 : str.replace(/[\s，。、；：？！“”‘’（）()【】《》—\-·.,;:?!]/g, "").length; }
+function stripTrailingParens(str) { return !str ? "" : str.replace(/[\s]*[（(]\s*[）)]\s*$/g, "").trim(); }
+function checkOptionLengths(opts) {
+  const lens = ["A","B","C","D"].map(k => countEffectiveChars(opts[k] || ""));
+  const diff = Math.max(...lens) - Math.min(...lens);
+  return { lens, diff, ok: diff <= 1 };
+}
+async function fixOptionLengthsAI(qIdx) {
+  const item = state.currentItem; if (!item || item.type !== "mc_group") return;
+  const q = item.questions[qIdx]; toast(`正在为第 ${qIdx + 1} 题进行等字数精修...`);
+  try {
+    const p = `在不改变正确答案（${q.answer}）和地理科学性的前提下，改写下面单选题的 A/B/C/D 选项，使四项有效字数（不含标点）误差 ≤ 1 字。\n题干：${q.stem}\n原选项：${JSON.stringify(q.options)}\n只输出 JSON：{"A":"","B":"","C":"","D":""}`;
+    const newOpts = parseJsonFromAI(await callAI("你是初中地理命题语言精修专家，只输出JSON。", p, false));
+    if (newOpts.A && newOpts.B && newOpts.C && newOpts.D) { q.options = newOpts; renderPreview(); toast("等字数精修完成！"); }
+  } catch (e) { toast("精修失败：" + e.message, 4500); }
+}
+async function rewriteSubItemAI(idx) {
+  const item = state.currentItem; if (!item) return;
+  const feedback = prompt("请输入修改意见（例如：降低难度、结合地形设问、优化干扰项）：");
+  if (!feedback || !feedback.trim()) return;
+  toast("正在局部 AI 磨题重写...");
+  try {
+    const isMc = item.type === "mc_group", targetObj = isMc ? item.questions[idx] : item.subQuestions[idx];
+    const p = `材料：${item.material}\n当前小题JSON：${JSON.stringify(targetObj)}\n修改意见：${feedback}\n严格保持相同 JSON 字段重写（选择题无括号、不新增材料、选项字数误差≤1字；简答题分点赋分1分或2分）。只输出该小题 JSON。`;
+    const updated = parseJsonFromAI(await callAI("你是初中地理命题专家，只输出合法 JSON。", p, false));
+    if (isMc) { updated.stem = stripTrailingParens(updated.stem); item.questions[idx] = { ...targetObj, ...updated }; }
+    else { item.subQuestions[idx] = { ...targetObj, ...updated }; }
+    renderPreview(); toast("局部重写完成！");
+  } catch (e) { toast("重写失败：" + e.message, 4500); }
+}
+function handleUploadImages(e) { for (const f of e.target.files) addImageFileToCurrent(f); e.target.value = ""; }
+function handleDropImage(e) { e.preventDefault(); for (const f of e.dataTransfer.files) if (f.type.startsWith("image/")) addImageFileToCurrent(f); }
+function addImageFileToCurrent(file) {
+  if (!state.currentItem) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const maxW = 1100; let w = img.width, h = img.height;
+      if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
+      const cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+      const ctx = cv.getContext("2d"); ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, w, h); ctx.drawImage(img, 0, 0, w, h);
+      state.currentItem.images = state.currentItem.images || [];
+      state.currentItem.images.push({ dataUrl: cv.toDataURL("image/jpeg", 0.88), width: w, height: h, caption: `图${state.currentItem.images.length + 1} 区域示意/资料图` });
+      renderPreview(); toast("已添加配图！");
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+function removeImage(idx) { state.currentItem.images.splice(idx, 1); renderPreview(); }
+function openClimateModal() { openModal("climateModal"); }
+function drawClimateChart() {
+  const cv = document.getElementById("climateCanvas"), ctx = cv.getContext("2d"), W = cv.width, H = cv.height;
+  ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, W, H);
+  const title = document.getElementById("cliTitle").value || "气温曲线与降水量柱状图";
+  const temps = document.getElementById("cliTemp").value.split(/[,，\s]+/).map(Number).slice(0, 12);
+  const rains = document.getElementById("cliRain").value.split(/[,，\s]+/).map(Number).slice(0, 12);
+  while (temps.length < 12) temps.push(0); while (rains.length < 12) rains.push(0);
+  const padL = 62, padR = 66, padT = 46, padB = 46, plotW = W - padL - padR, plotH = H - padT - padB;
+  ctx.fillStyle = "#1E293B"; ctx.font = "bold 16px 'Microsoft YaHei', sans-serif"; ctx.textAlign = "center"; ctx.fillText(title, W / 2, 26);
+  const tMin = Math.floor(Math.min(...temps, 0) / 10) * 10, tMax = Math.ceil(Math.max(...temps, 30) / 10) * 10;
+  const rMax = Math.max(100, Math.ceil(Math.max(...rains) / 50) * 50);
+  ctx.strokeStyle = "#E2E8F0"; ctx.lineWidth = 1;
+  for (let i = 0; i <= 5; i++) {
+    const y = padT + (plotH * i / 5);
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+    ctx.fillStyle = "#C83E37"; ctx.font = "12px sans-serif"; ctx.textAlign = "right"; ctx.fillText(Math.round(tMax - (tMax - tMin) * i / 5) + "℃", padL - 8, y + 4);
+    ctx.fillStyle = "#2D74C4"; ctx.textAlign = "left"; ctx.fillText(Math.round(rMax - rMax * i / 5) + "mm", W - padR + 8, y + 4);
+  }
+  ctx.strokeStyle = "#334155"; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, H - padB); ctx.lineTo(W - padR, H - padB); ctx.lineTo(W - padR, padT); ctx.stroke();
+  const slotW = plotW / 12, barW = slotW * 0.54;
+  for (let i = 0; i < 12; i++) {
+    const bh = (Math.max(0, rains[i]) / rMax) * plotH;
+    ctx.fillStyle = "#5B9BD5"; ctx.fillRect(padL + i * slotW + (slotW - barW) / 2, H - padB - bh, barW, bh);
+    ctx.fillStyle = "#1E293B"; ctx.font = "12px sans-serif"; ctx.textAlign = "center"; ctx.fillText((i + 1) + "月", padL + i * slotW + slotW / 2, H - padB + 18);
+  }
+  ctx.strokeStyle = "#C83E37"; ctx.lineWidth = 2.5; ctx.beginPath();
+  for (let i = 0; i < 12; i++) {
+    const x = padL + i * slotW + slotW / 2, y = padT + ((tMax - temps[i]) / (tMax - tMin || 1)) * plotH;
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+  ctx.fillStyle = "#C83E37";
+  for (let i = 0; i < 12; i++) {
+    const x = padL + i * slotW + slotW / 2, y = padT + ((tMax - temps[i]) / (tMax - tMin || 1)) * plotH;
+    ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fill();
+  }
+}
+function insertClimateChartToCurrent() {
+  if (!state.currentItem) { toast("请先生成或加载一道题目"); return; }
+  const cv = document.getElementById("climateCanvas");
+  state.currentItem.images = state.currentItem.images || [];
+  state.currentItem.images.push({ dataUrl: cv.toDataURL("image/png"), width: cv.width, height: cv.height, caption: `图${state.currentItem.images.length + 1} ${document.getElementById("cliTitle").value || "气候统计图"}` });
+  closeModal("climateModal"); renderPreview(); toast("气候统计图已插入当前题目！");
+}
+function copyKeyword(kw) {
+  const txt = kw || "初中地理 区域图";
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => toast("已复制搜图关键词：「" + txt + "」，可直接去组卷网/学科网粘贴检索"));
+  } else {
+    prompt("请复制下方关键词去组卷网/学科网搜相似图：", txt);
+  }
+}
+
+function renderPreview() {
+  const item = state.currentItem, wrap = document.getElementById("previewContainer");
+  if (!item) return;
+  const pKb = STANDARD_MAP[item.primaryStandardId] || STANDARDS[0];
+  const kbListHtml = (item.standardIds || [item.primaryStandardId]).filter(id => STANDARD_MAP[id])
+    .map((id, i) => `<div>${i === 0 ? "<strong>【主课标】</strong>" : "【关联课标】"}${id}（${STANDARD_MAP[id].book}·${STANDARD_MAP[id].chapter}）：${escapeHtml(STANDARD_MAP[id].text)}</div>`).join("");
+  const kws = (item.imageKeywords && item.imageKeywords.length) ? item.imageKeywords : [item.title || "初中地理 区域图"];
+
+  let bodyHtml = `<div class="paper-box">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+      <div style="flex:1;min-width:220px;"><input type="text" data-bind="title" value="${escapeAttr(item.title || '')}" style="font-size:16px;font-weight:700;color:var(--navy);border:1px dashed var(--border);"></div>
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+        <span class="status-info">${escapeHtml(pKb.book)} · ${escapeHtml(pKb.chapter)}</span>
+        <select data-bind="primaryStandardId" style="width:auto;font-size:12px;padding:4px 8px;">
+          ${STANDARDS.map(s => `<option value="${s.id}" ${s.id === item.primaryStandardId ? 'selected' : ''}>主课标 ${s.id} (${s.book.slice(0,2)}${s.chapter.split(' ')[0]})</option>`).join("")}
+        </select>
+      </div>
+    </div>
+    <div class="field"><label>题前材料 <span class="hint">Word 导出自动设为：楷体五号、1.5倍行距</span></label>
+      <textarea class="mat-preview" data-bind="material" style="width:100%;min-height:110px;">${escapeHtml(item.material || "")}</textarea>
+    </div>
+    <div class="img-zone" id="imgDropZone">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <div><strong style="color:var(--navy);">🗺 配图与相似图检索区</strong> <span style="font-size:12px;color:var(--muted);">从组卷网找到相似图后截图，按 <strong>Ctrl+V / Cmd+V</strong> 直接粘贴到此</span></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" id="copyKwBtn">📋 复制组卷网搜图关键词</button>
+          <label class="btn btn-blue btn-sm" style="margin:0;">+ 上传图片 <input type="file" accept="image/*" multiple id="imgUploadInput" style="display:none;"></label>
+        </div>
+      </div>
+      ${item.figureSuggestion ? `<div style="font-size:12.5px;color:var(--muted);margin-top:6px;"><strong>配图建议：</strong>${escapeHtml(item.figureSuggestion)}　|　<strong>检索词：</strong>${kws.map(k => `<code style="margin-right:4px;">${escapeHtml(k)}</code>`).join("")}</div>` : ""}
+      <div class="img-gallery">${(item.images || []).map((im, idx) => `<div class="img-thumb"><button class="del-img" data-del-img="${idx}">×</button><img src="${im.dataUrl}" alt=""><input type="text" data-img-cap="${idx}" value="${escapeAttr(im.caption || ('图' + (idx + 1)))}"></div>`).join("")}</div>
+    </div>`;
+
+  if (item.type === "mc_group") {
+    (item.questions || []).forEach((q, idx) => {
+      const chk = checkOptionLengths(q.options || {});
+      bodyHtml += `<div class="q-block">
+        <div class="q-head">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="status-info">第 ${idx + 1} 题 · ${escapeHtml(q.difficulty || '梯度')}</span>
+            ${chk.ok ? `<span class="status-ok">选项字数达标 (A:${chk.lens[0]} B:${chk.lens[1]} C:${chk.lens[2]} D:${chk.lens[3]} · 误差${chk.diff}字)</span>`
+              : `<span class="status-warn">选项字数超标 (A:${chk.lens[0]} B:${chk.lens[1]} C:${chk.lens[2]} D:${chk.lens[3]} · 差${chk.diff}字)</span><button class="btn btn-danger btn-sm" data-fix-len="${idx}">✨ 一键AI等字数精修</button>`}
+          </div>
+          <button class="btn btn-outline btn-sm" data-rewrite="${idx}">✏ 局部AI重写</button>
+        </div>
+        <input type="text" class="q-stem" data-q-idx="${idx}" data-q-field="stem" value="${escapeAttr(q.stem || '')}">
+        <div class="q-opts">${["A","B","C","D"].map((k, oi) => `<div class="opt-cell"><strong>${k}.</strong><input type="text" data-q-idx="${idx}" data-opt-key="${k}" value="${escapeAttr(q.options?.[k] || '')}"><span class="opt-len" id="optlen_${idx}_${k}">${chk.lens[oi]}字</span></div>`).join("")}</div>
+        <div class="meta-panel">
+          <div class="meta-row"><span class="meta-lbl">【参考答案】</span><select data-q-idx="${idx}" data-q-field="answer" style="width:72px;padding:2px 6px;font-size:12.5px;">${["A","B","C","D"].map(k => `<option value="${k}" ${q.answer === k ? 'selected' : ''}>${k}</option>`).join("")}</select><span class="meta-lbl" style="margin-left:14px;">【评分要点】</span><input type="text" data-q-idx="${idx}" data-q-field="scoring" value="${escapeAttr(q.scoring || '答对得2分，答错或不答得0分。')}" style="width:300px;padding:3px 7px;font-size:12.5px;"></div>
+          <div class="meta-row"><span class="meta-lbl">【解析】</span><input type="text" data-q-idx="${idx}" data-q-field="explanation" value="${escapeAttr(q.explanation || '')}" style="width:calc(100% - 75px);padding:3px 7px;font-size:12.5px;"></div>
+          <div class="meta-row"><span class="meta-lbl">【考查目标】</span><input type="text" data-q-idx="${idx}" data-q-field="target" value="${escapeAttr(q.target || '')}" style="width:calc(100% - 95px);padding:3px 7px;font-size:12.5px;"></div>
+          <div class="meta-row"><span class="meta-lbl">【设计意图】</span><input type="text" data-q-idx="${idx}" data-q-field="designIntent" value="${escapeAttr(q.designIntent || '')}" style="width:calc(100% - 95px);padding:3px 7px;font-size:12.5px;"></div>
+        </div>
+      </div>`;
+    });
+  } else {
+    (item.subQuestions || []).forEach((sq, idx) => {
+      bodyHtml += `<div class="q-block">
+        <div class="q-head">
+          <div style="display:flex;align-items:center;gap:8px;"><span class="status-info">第（${idx + 1}）问 · ${escapeHtml(sq.difficulty || '梯度')}</span><span style="font-size:12.5px;">分值：<input type="number" min="1" max="10" data-sq-idx="${idx}" data-sq-field="score" value="${sq.score || 4}" style="width:58px;padding:2px 6px;"> 分</span></div>
+          <button class="btn btn-outline btn-sm" data-rewrite="${idx}">✏ 局部AI重写</button>
+        </div>
+        <input type="text" class="q-stem" data-sq-idx="${idx}" data-sq-field="stem" value="${escapeAttr(sq.stem || '')}">
+        <div class="meta-panel">
+          <div class="meta-row"><span class="meta-lbl">【参考答案】</span><textarea data-sq-idx="${idx}" data-sq-field="answer" style="min-height:54px;margin-top:4px;">${escapeHtml(sq.answer || '')}</textarea></div>
+          <div class="meta-row"><span class="meta-lbl">【评分要点（分点赋分 1分/2分）】</span><textarea data-sq-idx="${idx}" data-sq-field="scoring" style="min-height:48px;margin-top:4px;">${escapeHtml(sq.scoring || '')}</textarea></div>
+          <div class="meta-row"><span class="meta-lbl">【考查目标】</span><input type="text" data-sq-idx="${idx}" data-sq-field="target" value="${escapeAttr(sq.target || '')}" style="width:calc(100% - 95px);padding:3px 7px;font-size:12.5px;"></div>
+          <div class="meta-row"><span class="meta-lbl">【设计意图】</span><input type="text" data-sq-idx="${idx}" data-sq-field="designIntent" value="${escapeAttr(sq.designIntent || '')}" style="width:calc(100% - 95px);padding:3px 7px;font-size:12.5px;"></div>
+        </div>
+      </div>`;
+    });
+  }
+  bodyHtml += `<div class="meta-panel" style="background:var(--blue-soft);border-color:#C5DAEE;">
+    <div class="meta-row"><span class="meta-lbl">【对应课标】</span>${kbListHtml}</div>
+    <div class="meta-row" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
+      <div><span class="meta-lbl">材料来源：</span><input type="text" data-bind="sourceName" value="${escapeAttr(item.sourceName || '')}" style="padding:4px 8px;font-size:12.5px;"></div>
+      <div><span class="meta-lbl">来源链接：</span><input type="text" data-bind="sourceUrl" value="${escapeAttr(item.sourceUrl || '')}" style="padding:4px 8px;font-size:12.5px;"></div>
+    </div>
+    <div class="meta-row" style="margin-top:6px;"><span class="meta-lbl">数据核查：</span><input type="text" data-bind="dataVerification" value="${escapeAttr(item.dataVerification || '')}" style="width:calc(100% - 85px);padding:4px 8px;font-size:12.5px;"></div>
+  </div></div>`;
+  wrap.innerHTML = bodyHtml;
+
+  wrap.querySelectorAll("[data-bind]").forEach(el => {
+    el.addEventListener("change", () => {
+      state.currentItem[el.dataset.bind] = el.value;
+      if (el.dataset.bind === "primaryStandardId") renderPreview();
+    });
+  });
+  const copyBtn = wrap.querySelector("#copyKwBtn");
+  if (copyBtn) copyBtn.addEventListener("click", () => copyKeyword(kws[0]));
+  const dropZone = wrap.querySelector("#imgDropZone");
+  if (dropZone) {
+    dropZone.addEventListener("dragover", e => e.preventDefault());
+    dropZone.addEventListener("drop", handleDropImage);
+  }
+  const upInput = wrap.querySelector("#imgUploadInput");
+  if (upInput) upInput.addEventListener("change", handleUploadImages);
+  wrap.querySelectorAll("[data-del-img]").forEach(el => el.addEventListener("click", () => removeImage(Number(el.dataset.delImg))));
+  wrap.querySelectorAll("[data-img-cap]").forEach(el => el.addEventListener("change", () => { state.currentItem.images[Number(el.dataset.imgCap)].caption = el.value; }));
+  wrap.querySelectorAll("[data-fix-len]").forEach(el => el.addEventListener("click", () => fixOptionLengthsAI(Number(el.dataset.fixLen))));
+  wrap.querySelectorAll("[data-rewrite]").forEach(el => el.addEventListener("click", () => rewriteSubItemAI(Number(el.dataset.rewrite))));
+  wrap.querySelectorAll("[data-q-field]").forEach(el => {
+    el.addEventListener("change", () => {
+      const i = Number(el.dataset.qIdx), f = el.dataset.qField;
+      let val = el.value;
+      if (f === "stem") { val = stripTrailingParens(val); el.value = val; }
+      state.currentItem.questions[i][f] = val;
+    });
+  });
+  wrap.querySelectorAll("[data-opt-key]").forEach(el => {
+    el.addEventListener("input", () => {
+      const i = Number(el.dataset.qIdx), k = el.dataset.optKey;
+      state.currentItem.questions[i].options[k] = el.value;
+      updateOptLenBadges(i);
+    });
+  });
+  wrap.querySelectorAll("[data-sq-field]").forEach(el => {
+    el.addEventListener("change", () => {
+      const i = Number(el.dataset.sqIdx), f = el.dataset.sqField;
+      state.currentItem.subQuestions[i][f] = f === "score" ? (parseInt(el.value) || 2) : el.value;
+    });
+  });
+}
+function updateOptLenBadges(qIdx) {
+  const q = state.currentItem.questions[qIdx];
+  ["A","B","C","D"].forEach(k => { const el = document.getElementById(`optlen_${qIdx}_${k}`); if (el) el.textContent = countEffectiveChars(q.options[k]) + "字"; });
+}
+function saveCurrentToBank() {
+  if (!state.currentItem) { toast("当前没有可保存的题目"); return; }
+  const copy = JSON.parse(JSON.stringify(state.currentItem));
+  copy.updatedAt = new Date().toISOString();
+  const idx = state.bank.findIndex(x => x.id === copy.id);
+  if (idx >= 0) state.bank[idx] = copy; else state.bank.unshift(copy);
+  state.selectedBankIds.add(copy.id);
+  saveLocalBank(); renderBank();
+  toast("已保存到本地题库！可点击顶部「⬆ 云端同步」同步到多设备");
+}
+
+function getSortedBank(items) {
+  return [...items].sort((a, b) => {
+    const sa = STANDARD_MAP[a.primaryStandardId] || { order: 999, id: "KB-99" };
+    const sb = STANDARD_MAP[b.primaryStandardId] || { order: 999, id: "KB-99" };
+    if (sa.order !== sb.order) return sa.order - sb.order;
+    return sa.id.localeCompare(sb.id);
+  });
+}
+
+function renderBank() {
+  const q = (document.getElementById("bankSearch").value || "").trim().toLowerCase();
+  const grade = document.getElementById("bankGradeFilter").value;
+  const type = document.getElementById("bankTypeFilter").value;
+  const filtered = getSortedBank(state.bank).filter(it => {
+    const kb = STANDARD_MAP[it.primaryStandardId] || {};
+    if (grade && kb.book !== grade) return false;
+    if (type && it.type !== type) return false;
+    if (q) {
+      const hay = (it.title + " " + it.material + " " + (kb.text || "") + " " + (kb.chapter || "")).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  const el = document.getElementById("bankList");
+  if (filtered.length === 0) {
+    el.innerHTML = `<div class="empty-state"><h3>题库暂无匹配题目</h3><p>在「智能命题与磨题」生成并保存题目，或点击顶部「⬇ 云端拉取」同步已有题库。</p></div>`;
+    return;
+  }
+  el.innerHTML = filtered.map(it => {
+    const kb = STANDARD_MAP[it.primaryStandardId] || { book: "未分类", chapter: "" };
+    const sel = state.selectedBankIds.has(it.id);
+    const cnt = it.type === "mc_group" ? `${(it.questions || []).length}道单选` : `${(it.subQuestions || []).length}小问简答`;
+    return `<div class="bank-item ${sel ? 'selected' : ''}">
+      <input type="checkbox" ${sel ? 'checked' : ''} data-sel-id="${escapeAttr(it.id)}" style="width:auto;margin-top:4px;">
+      <div class="bank-main">
+        <div class="bank-title">
+          <span class="kb-tag">${escapeHtml(kb.book)} · ${escapeHtml(kb.chapter)}</span>
+          <span class="status-info">${it.type === 'mc_group' ? '单选题组' : '简答题'}（${cnt}）</span>
+          <span>${escapeHtml(it.title || '未命名试题')}</span>
+        </div>
+        <div class="bank-snippet">${escapeHtml(it.material || '')}</div>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button class="btn btn-outline btn-sm" data-edit-id="${escapeAttr(it.id)}">编辑/磨题</button>
+        <button class="btn btn-danger btn-sm" data-del-id="${escapeAttr(it.id)}">删除</button>
+      </div>
+    </div>`;
+  }).join("");
+  el.querySelectorAll("[data-sel-id]").forEach(c => c.addEventListener("change", () => toggleBankSel(c.dataset.selId)));
+  el.querySelectorAll("[data-edit-id]").forEach(b => b.addEventListener("click", () => editBankItem(b.dataset.editId)));
+  el.querySelectorAll("[data-del-id]").forEach(b => b.addEventListener("click", () => deleteBankItem(b.dataset.delId)));
+}
+function toggleBankSel(id) { if (state.selectedBankIds.has(id)) state.selectedBankIds.delete(id); else state.selectedBankIds.add(id); renderBank(); }
+function toggleSelectAllBank() { if (state.selectedBankIds.size === state.bank.length) state.selectedBankIds.clear(); else state.bank.forEach(x => state.selectedBankIds.add(x.id)); renderBank(); }
+function editBankItem(id) {
+  const found = state.bank.find(x => x.id === id); if (!found) return;
+  state.currentItem = JSON.parse(JSON.stringify(found)); renderPreview(); switchTab("studio"); toast("已载入工作台，可继续磨题编辑");
+}
+function deleteBankItem(id) {
+  if (!confirm("确定从本地题库删除该题？")) return;
+  state.bank = state.bank.filter(x => x.id !== id); state.selectedBankIds.delete(id); saveLocalBank(); renderBank();
+}
+function exportBankJson() {
+  downloadBlob(new Blob([JSON.stringify(state.bank, null, 2)], { type: "application/json" }), `初中地理题库备份_${new Date().toISOString().slice(0,10)}.json`);
+}
+function importBankJson(e) {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const arr = JSON.parse(r.result); if (!Array.isArray(arr)) throw new Error("JSON 格式须为数组");
+      const existing = new Map(state.bank.map(x => [x.id, x]));
+      arr.forEach(x => existing.set(x.id || ("Q_" + Math.random()), x));
+      state.bank = [...existing.values()]; saveLocalBank(); renderBank(); toast(`成功导入，当前共 ${state.bank.length} 组试题`);
+    } catch (err) { toast("导入失败：" + err.message); }
+  };
+  r.readAsText(f); e.target.value = "";
+}
+
+async function cloudPush() {
+  const s = state.settings;
+  if (s.cloudType === "none") { openModal("settingsModal"); toast("请先选择云端同步方式（推荐 GitHub Gist）"); return; }
+  toast("正在同步题库到云端...");
+  try {
+    const payload = JSON.stringify({ version: 1, updatedAt: new Date().toISOString(), bank: state.bank });
+    if (s.cloudType === "gist") {
+      if (!s.gistToken) throw new Error("未填写 GitHub 访问令牌");
+      const headers = { "Authorization": "token " + s.gistToken, "Content-Type": "application/json" };
+      const body = { description: "初中地理命题专家_云端题库", public: false, files: { "geo_question_bank.json": { content: payload } } };
+      let url = "https://api.github.com/gists", method = "POST";
+      if (s.gistId) { url = `https://api.github.com/gists/${s.gistId}`; method = "PATCH"; }
+      const resp = await fetch(url, { method, headers, body: JSON.stringify(body) });
+      if (!resp.ok) throw new Error(`Gist 错误 (${resp.status}): ${await resp.text()}`);
+      const data = await resp.json();
+      if (!s.gistId && data.id) { s.gistId = data.id; localStorage.setItem("geo_pro_settings_v1", JSON.stringify(s)); syncSettingsUI(); }
+      toast(`已同步 ${state.bank.length} 组试题到 GitHub 私有 Gist！`);
+    } else if (s.cloudType === "supabase") {
+      if (!s.supaUrl || !s.supaKey) throw new Error("未填写 Supabase URL 或 Key");
+      const resp = await fetch(`${s.supaUrl}/rest/v1/geo_bank`, {
+        method: "POST",
+        headers: { "apikey": s.supaKey, "Authorization": "Bearer " + s.supaKey, "Content-Type": "application/json", "Prefer": "resolution=merge-duplicates" },
+        body: JSON.stringify({ id: "main_bank", payload: { bank: state.bank }, updated_at: new Date().toISOString() })
+      });
+      if (!resp.ok) throw new Error(`Supabase 错误 (${resp.status}): ${await resp.text()}`);
+      toast(`已同步 ${state.bank.length} 组试题到 Supabase 云端！`);
+    }
+  } catch (err) { toast("云端上传失败：" + err.message, 5000); }
+}
+
+async function cloudPull() {
+  const s = state.settings;
+  if (s.cloudType === "none") { openModal("settingsModal"); toast("请先配置云端同步"); return; }
+  toast("正在从云端拉取题库...");
+  try {
+    let remoteBank = null;
+    if (s.cloudType === "gist") {
+      if (!s.gistToken) throw new Error("未填写 GitHub 访问令牌");
+      const headers = { "Authorization": "token " + s.gistToken };
+      let gid = s.gistId;
+      if (!gid) {
+        const listResp = await fetch("https://api.github.com/gists", { headers });
+        const list = await listResp.json();
+        const found = list.find(g => g.description === "初中地理命题专家_云端题库");
+        if (!found) throw new Error("未找到云端题库 Gist，请先在另一台设备上传一次");
+        gid = found.id; s.gistId = gid; localStorage.setItem("geo_pro_settings_v1", JSON.stringify(s)); syncSettingsUI();
+      }
+      const resp = await fetch(`https://api.github.com/gists/${gid}`, { headers });
+      if (!resp.ok) throw new Error(`拉取 Gist 失败 (${resp.status})`);
+      const data = await resp.json();
+      remoteBank = JSON.parse(data.files["geo_question_bank.json"]?.content).bank;
+    } else if (s.cloudType === "supabase") {
+      const resp = await fetch(`${s.supaUrl}/rest/v1/geo_bank?id=eq.main_bank&select=payload`, {
+        headers: { "apikey": s.supaKey, "Authorization": "Bearer " + s.supaKey }
+      });
+      if (!resp.ok) throw new Error(`拉取 Supabase 失败 (${resp.status})`);
+      const rows = await resp.json();
+      if (!rows.length) throw new Error("云端暂无数据");
+      remoteBank = rows[0].payload.bank;
+    }
+    if (Array.isArray(remoteBank)) { state.bank = remoteBank; saveLocalBank(); renderBank(); toast(`云端拉取成功，共 ${state.bank.length} 组试题！`); }
+  } catch (err) { toast("云端拉取失败：" + err.message, 5000); }
+}
+function openExportModal() {
+  const chosen = state.bank.filter(x => state.selectedBankIds.has(x.id));
+  if (chosen.length === 0) { toast("请先在题库中勾选至少 1 组试题"); return; }
+  const sorted = getSortedBank(chosen);
+  const mcCount = sorted.filter(x => x.type === "mc_group").length;
+  const saCount = sorted.filter(x => x.type === "short_answer").length;
+  document.getElementById("exportSummary").innerHTML =
+    `已选 <strong>${sorted.length}</strong> 组试题（单选题组 ${mcCount} 组，简答题 ${saCount} 题），将按新湘教版顺序排布：<br>` +
+    sorted.map((it, i) => {
+      const kb = STANDARD_MAP[it.primaryStandardId] || { book: "", chapter: "" };
+      return `${i + 1}. [${escapeHtml(kb.book)}·${escapeHtml(kb.chapter)}] ${escapeHtml(it.title)}`;
+    }).join("<br>");
+  openModal("exportModal");
+}
+
+function exportSingleDocx() {
+  if (!state.currentItem) { toast("当前没有可导出的题目"); return; }
+  generateDocx([state.currentItem], state.currentItem.title || "初中地理原创试题", "依据《义务教育地理课程标准（2022年版）》命制");
+}
+
+function confirmExportBankDocx() {
+  const chosen = getSortedBank(state.bank.filter(x => state.selectedBankIds.has(x.id)));
+  const title = document.getElementById("examTitle").value.trim() || "初中地理模拟试题";
+  const sub = document.getElementById("examSub").value.trim();
+  closeModal("exportModal");
+  generateDocx(chosen, title, sub);
+}
+
+function xmlEsc(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+
+function wPara(runsXml, { align = "left", firstLineChars = 0, spaceBefore = 0, spaceAfter = 0, pageBreakBefore = false } = {}) {
+  const ind = firstLineChars ? `<w:ind w:firstLineChars="${firstLineChars}"/>` : "";
+  const jc = align !== "left" ? `<w:jc w:val="${align}"/>` : "";
+  const pb = pageBreakBefore ? "<w:pageBreakBefore/>" : "";
+  return `<w:p><w:pPr>${pb}<w:spacing w:before="${spaceBefore}" w:after="${spaceAfter}" w:line="360" w:lineRule="auto"/>${ind}${jc}</w:pPr>${runsXml}</w:p>`;
+}
+
+function wRun(text, { font = "宋体", sizeHalfPt = 21, bold = false, color = "" } = {}) {
+  const b = bold ? "<w:b/><w:bCs/>" : "";
+  const c = color ? `<w:color w:val="${color}"/>` : "";
+  return String(text || "").split("\n").map((ln, idx) => {
+    const br = idx > 0 ? "<w:br/>" : "";
+    return `<w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="${font}"/><w:sz w:val="${sizeHalfPt}"/><w:szCs w:val="${sizeHalfPt}"/>${b}${c}</w:rPr>${br}<w:t xml:space="preserve">${xmlEsc(ln)}</w:t></w:r>`;
+  }).join("");
+}
+
+function wDrawing(rId, imgId, cx, cy, name) {
+  return `<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${imgId}" name="${xmlEsc(name)}"/><wp:cNvGraphicFramePr><a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${imgId}" name="${xmlEsc(name)}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rId}" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`;
+}
+
+function dataUrlToBytes(dataUrl) {
+  const m = dataUrl.match(/^data:image\/(png|jpeg|jpg);base64,(.*)$/i);
+  if (!m) return null;
+  const ext = m[1].toLowerCase() === "png" ? "png" : "jpg";
+  const bin = atob(m[2]), bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return { ext, bytes };
+}
+
+function generateDocx(items, examTitle, examSub) {
+  const sorted = getSortedBank(items);
+  const mcGroups = sorted.filter(x => x.type === "mc_group");
+  const saItems = sorted.filter(x => x.type === "short_answer");
+  const mediaFiles = [];
+  let rIdCounter = 2, figCounter = 0, qNo = 0;
+  const docParas = [], ansParas = [];
+
+  docParas.push(wPara(wRun(examTitle, { font: "黑体", sizeHalfPt: 32, bold: true }), { align: "center", spaceAfter: 80 }));
+  if (examSub) docParas.push(wPara(wRun(examSub, { font: "楷体", sizeHalfPt: 21, color: "44546A" }), { align: "center", spaceAfter: 160 }));
+
+  if (mcGroups.length > 0) {
+    docParas.push(wPara(wRun("一、选择题（每小题只有一个最符合题意的选项）", { font: "黑体", sizeHalfPt: 24, bold: true }), { spaceBefore: 120, spaceAfter: 80 }));
+    ansParas.push(wPara(wRun("一、选择题参考答案与命题解析", { font: "黑体", sizeHalfPt: 24, bold: true }), { spaceBefore: 120, spaceAfter: 80 }));
+
+    mcGroups.forEach(group => {
+      docParas.push(wPara(wRun(group.material || "", { font: "楷体", sizeHalfPt: 21 }), { firstLineChars: 200 }));
+      (group.images || []).forEach(im => {
+        const parsed = dataUrlToBytes(im.dataUrl); if (!parsed) return;
+        figCounter++; const rId = `rId${rIdCounter++}`, fname = `image${figCounter}.${parsed.ext}`;
+        mediaFiles.push({ path: `word/media/${fname}`, bytes: parsed.bytes, rId, ext: parsed.ext });
+        const maxCx = 4320000, ratio = (im.height && im.width) ? (im.height / im.width) : 0.6;
+        docParas.push(wPara(wDrawing(rId, figCounter, maxCx, Math.round(maxCx * ratio), fname), { align: "center" }));
+        docParas.push(wPara(wRun(im.caption || `图${figCounter}`, { font: "楷体", sizeHalfPt: 21 }), { align: "center", spaceAfter: 60 }));
+      });
+      const kbTexts = (group.standardIds || [group.primaryStandardId]).filter(id => STANDARD_MAP[id])
+        .map(id => `${STANDARD_MAP[id].book}·${STANDARD_MAP[id].chapter}：${STANDARD_MAP[id].text}`).join("；");
+      (group.questions || []).forEach(q => {
+        qNo++;
+        const cleanStem = stripTrailingParens(q.stem || "");
+        docParas.push(wPara(wRun(`${qNo}. ${cleanStem}`, { font: "宋体", sizeHalfPt: 21, bold: true })));
+        docParas.push(wPara(wRun(`A. ${q.options?.A || ""}    B. ${q.options?.B || ""}`, { font: "宋体", sizeHalfPt: 21 }), { firstLineChars: 200 }));
+        docParas.push(wPara(wRun(`C. ${q.options?.C || ""}    D. ${q.options?.D || ""}`, { font: "宋体", sizeHalfPt: 21 }), { firstLineChars: 200, spaceAfter: 60 }));
+
+        ansParas.push(wPara(wRun(`${qNo}. ${cleanStem}`, { font: "宋体", sizeHalfPt: 21, bold: true }), { spaceBefore: 80 }));
+        ansParas.push(wPara(wRun("【对应课标】", { font: "宋体", sizeHalfPt: 21, bold: true }) + wRun(kbTexts, { font: "宋体", sizeHalfPt: 21 })));
+        ansParas.push(wPara(wRun("【参考答案】", { font: "宋体", sizeHalfPt: 21, bold: true }) + wRun(`${q.answer || ""}`, { font: "宋体", sizeHalfPt: 21 })));
+        ansParas.push(wPara(wRun("【评分要点】", { font: "宋体", sizeHalfPt: 21, bold: true }) + wRun(q.scoring || "答对得2分，答错或不答得0分。", { font: "宋体", sizeHalfPt: 21 })));
+        ansParas.push(wPara(
+          wRun("【命题说明】", { font: "宋体", sizeHalfPt: 21, bold: true }) +
+          wRun(`考查目标：${q.target || ""}；设计意图：${q.designIntent || ""}；解析：${q.explanation || ""}；材料来源：${group.sourceName || ""}（${group.sourceUrl || "无链接"}）${group.dataVerification ? "；数据核查：" + group.dataVerification : ""}`, { font: "宋体", sizeHalfPt: 21 })
+        ));
+      });
+    });
+  }
+
+  if (saItems.length > 0) {
+    const titlePrefix = mcGroups.length > 0 ? "二、简答题" : "一、简答题";
+    docParas.push(wPara(wRun(titlePrefix, { font: "黑体", sizeHalfPt: 24, bold: true }), { spaceBefore: 160, spaceAfter: 80 }));
+    ansParas.push(wPara(wRun(`${titlePrefix}参考答案与命题解析`, { font: "黑体", sizeHalfPt: 24, bold: true }), { spaceBefore: 160, spaceAfter: 80 }));
+
+    saItems.forEach(sa => {
+      qNo++;
+      const totalScore = (sa.subQuestions || []).reduce((acc, s) => acc + (parseInt(s.score) || 2), 0);
+      docParas.push(wPara(wRun(`${qNo}. `, { font: "宋体", sizeHalfPt: 21, bold: true }) + wRun(`（${totalScore}分）${sa.material || ""}`, { font: "楷体", sizeHalfPt: 21 }), { spaceBefore: 80 }));
+      (sa.images || []).forEach(im => {
+        const parsed = dataUrlToBytes(im.dataUrl); if (!parsed) return;
+        figCounter++; const rId = `rId${rIdCounter++}`, fname = `image${figCounter}.${parsed.ext}`;
+        mediaFiles.push({ path: `word/media/${fname}`, bytes: parsed.bytes, rId, ext: parsed.ext });
+        const maxCx = 4320000, ratio = (im.height && im.width) ? (im.height / im.width) : 0.6;
+        docParas.push(wPara(wDrawing(rId, figCounter, maxCx, Math.round(maxCx * ratio), fname), { align: "center" }));
+        docParas.push(wPara(wRun(im.caption || `图${figCounter}`, { font: "楷体", sizeHalfPt: 21 }), { align: "center", spaceAfter: 60 }));
+      });
+      if (!(sa.images || []).length && sa.figureSuggestion) {
+        docParas.push(wPara(wRun(`【配图占位：${sa.figureSuggestion}】`, { font: "楷体", sizeHalfPt: 21, color: "5A6B82" }), { align: "center", spaceAfter: 60 }));
+      }
+      const kbTexts = (sa.standardIds || [sa.primaryStandardId]).filter(id => STANDARD_MAP[id])
+        .map(id => `${STANDARD_MAP[id].book}·${STANDARD_MAP[id].chapter}：${STANDARD_MAP[id].text}`).join("；");
+      ansParas.push(wPara(wRun(`${qNo}. ${sa.title || "简答题"}（共${totalScore}分）`, { font: "宋体", sizeHalfPt: 21, bold: true }), { spaceBefore: 100 }));
+      ansParas.push(wPara(wRun("【对应课标】", { font: "宋体", sizeHalfPt: 21, bold: true }) + wRun(kbTexts, { font: "宋体", sizeHalfPt: 21 })));
+      (sa.subQuestions || []).forEach((sq, i) => {
+        const sc = parseInt(sq.score) || 2;
+        docParas.push(wPara(wRun(`（${i + 1}）${sq.stem || ""}（${sc}分）`, { font: "宋体", sizeHalfPt: 21, bold: true }), { firstLineChars: 200 }));
+        ansParas.push(wPara(wRun(`（${i + 1}）${sq.stem || ""}（${sc}分）`, { font: "宋体", sizeHalfPt: 21, bold: true }), { spaceBefore: 40 }));
+        ansParas.push(wPara(wRun("【参考答案】", { font: "宋体", sizeHalfPt: 21, bold: true }) + wRun(sq.answer || "", { font: "宋体", sizeHalfPt: 21 })));
+        ansParas.push(wPara(wRun("【评分要点】", { font: "宋体", sizeHalfPt: 21, bold: true }) + wRun(sq.scoring || "", { font: "宋体", sizeHalfPt: 21 })));
+        ansParas.push(wPara(wRun("【命题说明】", { font: "宋体", sizeHalfPt: 21, bold: true }) + wRun(`考查目标：${sq.target || ""}；设计意图：${sq.designIntent || ""}`, { font: "宋体", sizeHalfPt: 21 })));
+      });
+      ansParas.push(wPara(wRun("【材料来源与数据核查】", { font: "宋体", sizeHalfPt: 21, bold: true }) + wRun(`${sa.sourceName || ""}（${sa.sourceUrl || "无链接"}）${sa.dataVerification ? "；" + sa.dataVerification : ""}`, { font: "宋体", sizeHalfPt: 21 })));
+    });
+  }
+
+  const ansHeader = wPara(wRun("参考答案、评分要点与命题说明", { font: "黑体", sizeHalfPt: 30, bold: true }), { align: "center", pageBreakBefore: true, spaceAfter: 140 });
+  const documentXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing">
+  <w:body>${docParas.join("\n")}${ansHeader}${ansParas.join("\n")}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="851" w:footer="992" w:gutter="0"/></w:sectPr></w:body>
+</w:document>`;
+  const relsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${mediaFiles.map(m => `<Relationship Id="${m.rId}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/${m.path.split('/').pop()}"/>`).join("")}</Relationships>`;
+  const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Default Extension="jpg" ContentType="image/jpeg"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`;
+  const rootRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`;
+
+  const enc = new TextEncoder();
+  const entries = [
+    { name: "[Content_Types].xml", data: enc.encode(contentTypesXml) },
+    { name: "_rels/.rels", data: enc.encode(rootRelsXml) },
+    { name: "word/document.xml", data: enc.encode(documentXml) },
+    { name: "word/_rels/document.xml.rels", data: enc.encode(relsXml) },
+    ...mediaFiles.map(m => ({ name: m.path, data: m.bytes }))
+  ];
+  const blob = new Blob([buildZipStore(entries)], { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
+  downloadBlob(blob, `${examTitle.replace(/[\\/:*?"<>|]/g, "_")}.docx`);
+  toast("Word 试卷（.docx）已生成并开始下载！");
+}
+
+const CRC_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) { let c = i; for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1); t[i] = c >>> 0; }
+  return t;
+})();
+function crc32(buf) { let c = 0xFFFFFFFF; for (let i = 0; i < buf.length; i++) c = CRC_TABLE[(c ^ buf[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function buildZipStore(files) {
+  const enc = new TextEncoder(), localParts = [], centralParts = [];
+  let offset = 0;
+  for (const f of files) {
+    const nameBytes = enc.encode(f.name), data = f.data, crc = crc32(data);
+    const lh = new Uint8Array(30 + nameBytes.length), lv = new DataView(lh.buffer);
+    lv.setUint32(0, 0x04034B50, true); lv.setUint16(4, 20, true); lv.setUint16(6, 0x0800, true);
+    lv.setUint32(14, crc, true); lv.setUint32(18, data.length, true); lv.setUint32(22, data.length, true); lv.setUint16(26, nameBytes.length, true);
+    lh.set(nameBytes, 30); localParts.push(lh, data);
+    const ch = new Uint8Array(46 + nameBytes.length), cv = new DataView(ch.buffer);
+    cv.setUint32(0, 0x02014B50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true); cv.setUint16(8, 0x0800, true);
+    cv.setUint32(16, crc, true); cv.setUint32(20, data.length, true); cv.setUint32(24, data.length, true); cv.setUint16(28, nameBytes.length, true); cv.setUint32(42, offset, true);
+    ch.set(nameBytes, 46); centralParts.push(ch);
+    offset += lh.length + data.length;
+  }
+  const cdSize = centralParts.reduce((a, b) => a + b.length, 0);
+  const eocd = new Uint8Array(22), ev = new DataView(eocd.buffer);
+  ev.setUint32(0, 0x06054B50, true); ev.setUint16(8, files.length, true); ev.setUint16(10, files.length, true); ev.setUint32(12, cdSize, true); ev.setUint32(16, offset, true);
+  const out = new Uint8Array(offset + cdSize + 22);
+  let pos = 0;
+  for (const p of localParts) { out.set(p, pos); pos += p.length; }
+  for (const p of centralParts) { out.set(p, pos); pos += p.length; }
+  out.set(eocd, pos);
+  return out;
+}
+function downloadBlob(blob, filename) {
+  const url = URL.createObjectURL(blob), a = document.createElement("a");
+  a.href = url; a.download = filename; document.body.appendChild(a); a.click();
+  setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1000);
+}
+
+function loadDemoItem() {
+  if (state.qType === "mc_group") {
+    state.currentItem = {
+      id: "DEMO_MC_" + Date.now(), type: "mc_group", title: "南极秦岭站配套设施验收与罗斯海保护区",
+      primaryStandardId: "KB-31", standardIds: ["KB-31", "KB-08"],
+      material: "中国南极秦岭站位于罗斯海恩克斯堡岛，面向太平洋扇区。我国科考队通常选择在每年11月至次年4月开展南极科学考察与站区配套设施验收工作。罗斯海海洋保护区是世界面积最大的海洋保护区之一，其中大片海域划定为禁渔区。据此完成下列小题。",
+      sourceName: "自然资源部 / 新华社南极科考公开报道", sourceUrl: "待核实具体新闻链接", dataVerification: "站址与科考时段依据公开报道；具体年度验收细节如引用精确数字请核对当年公报。", images: [],
+      questions: [
+        { difficulty: "易", stem: "我国科考队选择11月至次年4月开展南极考察，主要是因为此时南极", options: { A: "降水丰沛冰雪充足", B: "气温较高白昼较长", C: "风力较弱海面平静", D: "云层较薄极光绚丽" }, answer: "B", scoring: "答对得2分，答错或不答得0分。", explanation: "11月至次年4月为南半球暖季，南极地区气温相对较高、白昼时间长，海冰融化较多，利于船舶停靠与野外作业。", target: "区域认知、综合思维", designIntent: "以我国南极科考真实时间窗口为切口，考查南北半球季节相反及极地自然特征。" },
+        { difficulty: "中", stem: "与深居南极内陆冰盖的昆仑站相比，秦岭站突出的科考区位优势是", options: { A: "海拔更高便于天文观测", B: "纬度更高极昼时间更长", C: "濒临海洋利于海洋科考", D: "距南极点近便于陆上中转" }, answer: "C", scoring: "答对得2分，答错或不答得0分。", explanation: "材料明确指出秦岭站位于罗斯海恩克斯堡岛、面向太平洋扇区，濒临海洋，便于开展海洋生态与海冰观测。", target: "区域认知", designIntent: "引导学生立足题前材料进行区域对比推理，避免死记硬背。" },
+        { difficulty: "难", stem: "罗斯海保护区将大片海域划定为禁渔区，其最核心的生态意义是", options: { A: "保护极地生物维护生态平衡", B: "扩大远洋捕捞提升渔业产值", C: "减缓全球变暖防止海冰消融", D: "禁止各国船只进入减少干扰" }, answer: "A", scoring: "答对得2分，答错或不答得0分。", explanation: "设立禁渔区可直接减少过度捕捞对极地生物链的破坏，维护极地海洋生态系统稳定。", target: "人地协调观", designIntent: "由自然特征过渡到生态治理，落实课标中保护极地环境理念。" }
+      ]
+    };
+  } else {
+    state.currentItem = {
+      id: "DEMO_SA_" + Date.now(), type: "short_answer", title: "新疆奇台县“空中麦田”与乡村特色产业振兴",
+      primaryStandardId: "KB-50", standardIds: ["KB-50", "KB-46"],
+      material: "新疆维吾尔自治区奇台县地处天山北麓，当地旱作农业系统入选中国重要农业文化遗产，享有“空中麦田”的美誉。小麦耐寒耐旱、喜长日照，当地依托天然降水与天山冰雪融水，并引进智能化滴灌系统提升水资源利用率。近年来，当地村庄在规模化种植小麦的基础上，开发有机面粉等特色农产品，融合乡村旅游打造“规模种植+绿色加工+文旅融合”全产业链。读图1奇台县位置示意图和图2奇台县气温曲线与降水量柱状图，回答下列问题。",
+      figureSuggestion: "图1：新疆奇台县区域位置示意图（可在组卷网搜“奇台县 位置图”）；图2：奇台县气温曲线与降水量柱状图（可点上方“生成气候统计图”制作）",
+      imageKeywords: ["奇台县 农业 位置图", "新疆 气温曲线降水量柱状图"], sourceName: "农业农村部中国重要农业文化遗产名录", sourceUrl: "待核实具体报道链接", dataVerification: "农业文化遗产定位与产业模式属实；若补充具体年产值请核实当年统计公报。", images: [],
+      subQuestions: [
+        { difficulty: "基础", score: 2, stem: "说出奇台县所在省级行政区的简称及所处的干湿地区。", answer: "简称：新；干湿地区：干旱区（或半干旱、干旱地区）。", scoring: "每点1分，共2分。写错别字不得分。", target: "区域认知", designIntent: "作为入门基础问，定位区域地理背景。" },
+        { difficulty: "核心", score: 4, stem: "从气候和水源角度，简析奇台县打造“空中麦田”的有利自然条件。", answer: "① 气候角度：夏季光照充足、日照时间长，昼夜温差大，利于小麦养分积累；② 水源角度：地处天山北麓迎风坡，有一定天然降水，且夏季有天山冰雪融水补给，灌溉水源较稳定。", scoring: "气候角度答出光照充足或昼夜温差大及其影响得2分；水源角度答出天然降水或冰雪融水得2分。每点2分，共4分。", target: "综合思维", designIntent: "建立自然条件与作物生长习性的因果联系，防止套用模板。" },
+        { difficulty: "应用", score: 4, stem: "从社会经济角度，说明当地发展“规模种植+绿色加工+文旅融合”全产业链的意义。", answer: "① 发展农产品深加工，延长产业链，提高产品附加值；② 依托文旅融合吸引游客，增加村民就业与收入；③ 利于传承传统农耕文化，推动乡村振兴。", scoring: "每点2分，任答两点言之有理即可得4分。", target: "综合思维、地理实践力", designIntent: "考查从材料提取产业链信息并归纳社会经济效益的能力。" },
+        { difficulty: "升华", score: 2, stem: "面对当地水资源紧缺的现状，请你为“空中麦田”的可持续发展提出两条合理建议。", answer: "① 推广滴灌、喷灌等节水农业技术，提高水资源利用率；② 培育推广耐旱优质小麦品种（或适度控制种植规模，保护生态用水）。", scoring: "每点1分，任答两点合理建议得2分。", target: "人地协调观", designIntent: "将节水与绿色发展理念落实到具体区域治理中。" }
+      ]
+    };
+  }
+  renderPreview();
+  toast("已加载示范样例！试试点击右上角「导出本题 Word」或「生成气候统计图」");
+}
+
+function escapeHtml(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+function escapeAttr(s) { return escapeHtml(s).replace(/"/g, "&quot;"); }
+
+init();
+</script>
+</body>
+</html>
