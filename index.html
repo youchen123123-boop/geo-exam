@@ -123,7 +123,7 @@ code { background: #E9F0F8; padding: 2px 6px; border-radius: 4px; font-size: 12.
   <div class="brand">
     <div class="brand-logo">地</div>
     <h1>初中地理命题专家</h1>
-    <span class="ver">v1.0 · 2022课标 × 2024新湘教版</span>
+    <span class="ver">v1.1 · 2022课标 × 2024新湘教版</span>
   </div>
   <div class="top-actions">
     <div class="sync-pill" onclick="openModal('settingsModal')">
@@ -391,9 +391,9 @@ const PROVIDER_PRESETS = {
   zhipu:       { url: "https://open.bigmodel.cn/api/paas/v4/chat/completions", model: "glm-4-flash" },
   qwen:        { url: "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions", model: "qwen-plus" },
   deepseek:    { url: "https://api.deepseek.com/chat/completions", model: "deepseek-chat" },
-  kimi:        { url: "https://api.moonshot.cn/v1/chat/completions", model: "moonshot-v1-8k" },
+  kimi:        { url: "https://api.moonshot.cn/v1/chat/completions", model: "kimi-k2.6" },
   siliconflow: { url: "https://api.siliconflow.cn/v1/chat/completions", model: "Qwen/Qwen2.5-7B-Instruct" },
-  gemini:      { url: "https://generativelanguage.googleapis.com/v1beta", model: "gemini-2.5-flash" },
+  gemini:      { url: "https://generativelanguage.googleapis.com/v1beta", model: "gemini-3.5-flash-lite" },
   openai:      { url: "https://api.openai.com/v1/chat/completions", model: "gpt-4o-mini" },
   custom:      { url: "https://your-proxy-domain/v1/chat/completions", model: "gpt-4o-mini" }
 };
@@ -553,7 +553,9 @@ async function callAI(systemPrompt, userPrompt, useSearch = false) {
     if (!txt) throw new Error("Gemini 返回内容为空");
     return txt;
   } else {
-    const body = { model: s.model, messages: [{ role: "system", content: systemPrompt }, { role: "user", content: userPrompt }], temperature: 0.55 };
+    const isKimiFixedTemp = s.provider === "kimi" || /^kimi-/i.test(s.model);
+    const body = { model: s.model, messages: [{ role: "system", content: systemPrompt }, { role: "user", content: userPrompt }] };
+    if (!isKimiFixedTemp) body.temperature = 0.55;
     if (useSearch && s.webSearch) {
       if (s.provider === "zhipu") body.tools = [{ type: "web_search", web_search: { enable: true, search_result: true } }];
       else if (s.provider === "qwen") body.enable_search = true;
