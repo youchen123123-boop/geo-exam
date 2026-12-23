@@ -123,7 +123,7 @@ code { background: #E9F0F8; padding: 2px 6px; border-radius: 4px; font-size: 12.
   <div class="brand">
     <div class="brand-logo">地</div>
     <h1>初中地理命题专家</h1>
-    <span class="ver">v1.1 · 2022课标 × 2024新湘教版</span>
+    <span class="ver">v1.2 · 2022课标 × 2024新湘教版</span>
   </div>
   <div class="top-actions">
     <div class="sync-pill" onclick="openModal('settingsModal')">
@@ -178,7 +178,13 @@ code { background: #E9F0F8; padding: 2px 6px; border-radius: 4px; font-size: 12.
             <button class="seg-btn" id="matAiBtn" onclick="setMatMode('ai')">AI 找当年最新材料</button>
           </div>
           <div id="matUserBox">
-            <textarea id="userMaterial" placeholder="请粘贴地理新闻、科研报道、乡土案例或数据材料（可附原始链接）..."></textarea>
+            <div id="matUploadBar" style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:6px;padding:7px 10px;border:1.5px dashed #9BB7DA;border-radius:8px;background:#F6FAFF;">
+              <label class="btn btn-outline btn-sm" style="margin:0;cursor:pointer;">📎 上传材料文件<input type="file" id="matFileInput" multiple accept=".docx,.pptx,.txt,.md,.csv,.html,.htm,.json,.pdf,.doc" style="display:none;"></label>
+              <span style="font-size:11.5px;color:var(--muted);flex:1;min-width:140px;">支持拖拽或上传 .docx / .pptx / .txt / .md / .csv</span>
+              <button type="button" class="btn btn-outline btn-sm" id="matClearBtn" style="padding:3px 8px;">清空</button>
+            </div>
+            <div id="matFileTags" class="chip-wrap" style="margin-bottom:6px;"></div>
+            <textarea id="userMaterial" placeholder="请粘贴地理新闻、科研报道、乡土案例或数据材料，或点击上方上传 Word/PPT/文本文件（可附原始链接）..."></textarea>
           </div>
           <div id="matAiBox" style="display:none;">
             <div style="font-size:12px;color:var(--muted);margin-bottom:6px;">选择选材类型（可多选，AI将自动标注来源且不编造数据）：</div>
@@ -424,6 +430,142 @@ function init() {
       if (it.type.indexOf("image") !== -1) { addImageFileToCurrent(it.getAsFile()); e.preventDefault(); break; }
     }
   });
+  bindMaterialFileUpload();
+}
+
+function bindMaterialFileUpload() {
+  const fileInput = document.getElementById("matFileInput");
+  const dropBox = document.getElementById("matUserBox");
+  const clearBtn = document.getElementById("matClearBtn");
+  if (fileInput) {
+    fileInput.addEventListener("change", async (e) => {
+      if (e.target.files && e.target.files.length) await handleMaterialFiles(e.target.files);
+      e.target.value = "";
+    });
+  }
+  if (dropBox) {
+    dropBox.addEventListener("dragover", (e) => { e.preventDefault(); dropBox.style.opacity = "0.85"; });
+    dropBox.addEventListener("dragleave", () => { dropBox.style.opacity = "1"; });
+    dropBox.addEventListener("drop", async (e) => {
+      e.preventDefault(); dropBox.style.opacity = "1";
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) await handleMaterialFiles(e.dataTransfer.files);
+    });
+  }
+  if (clearBtn) {
+    clearBtn.addEventListener("click", () => {
+      document.getElementById("userMaterial").value = "";
+      document.getElementById("matFileTags").innerHTML = "";
+      toast("已清空材料内容");
+    });
+  }
+}
+
+async function inflateRawBytes(bytes) {
+  if (typeof DecompressionStream === "undefined") throw new Error("当前浏览器版本过旧，不支持解析压缩文档，请升级浏览器或直接复制文字");
+  const ds = new DecompressionStream("deflate-raw");
+  const stream = new Blob([bytes]).stream().pipeThrough(ds);
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+
+async function readZipEntries(arrayBuffer, pathFilter) {
+  const u8 = new Uint8Array(arrayBuffer), dv = new DataView(arrayBuffer);
+  let eocdPos = -1;
+  for (let i = u8.length - 22; i >= Math.max(0, u8.length - 65558); i--) {
+    if (dv.getUint32(i, true) === 0x06054B50) { eocdPos = i; break; }
+  }
+  if (eocdPos < 0) throw new Error("文件不是有效的 ZIP/Office 文档");
+  const cdCount = dv.getUint16(eocdPos + 10, true);
+  let pos = dv.getUint32(eocdPos + 16, true);
+  const dec = new TextDecoder("utf-8");
+  const result = [];
+  for (let i = 0; i < cdCount; i++) {
+    if (dv.getUint32(pos, true) !== 0x02014B50) break;
+    const method = dv.getUint16(pos + 10, true);
+    const compSize = dv.getUint32(pos + 20, true);
+    const nameLen = dv.getUint16(pos + 28, true);
+    const extraLen = dv.getUint16(pos + 30, true);
+    const commentLen = dv.getUint16(pos + 32, true);
+    const lhOffset = dv.getUint32(pos + 42, true);
+    const name = dec.decode(u8.subarray(pos + 46, pos + 46 + nameLen));
+    pos += 46 + nameLen + extraLen + commentLen;
+    if (!pathFilter(name)) continue;
+    const lhNameLen = dv.getUint16(lhOffset + 26, true);
+    const lhExtraLen = dv.getUint16(lhOffset + 28, true);
+    const dataStart = lhOffset + 30 + lhNameLen + lhExtraLen;
+    const rawSlice = u8.subarray(dataStart, dataStart + compSize);
+    let plainBytes;
+    if (method === 0) plainBytes = rawSlice;
+    else if (method === 8) plainBytes = await inflateRawBytes(rawSlice);
+    else continue;
+    result.push({ name, text: dec.decode(plainBytes) });
+  }
+  return result;
+}
+
+function extractXmlParagraphs(xmlText, paraTag, textTag) {
+  const doc = new DOMParser().parseFromString(xmlText, "application/xml");
+  const paras = [...doc.getElementsByTagName(paraTag)];
+  const lines = [];
+  for (const p of paras) {
+    const runs = [...p.getElementsByTagName(textTag)].map(n => n.textContent || "").join("").trim();
+    if (runs) lines.push(runs);
+  }
+  return lines.join("\n");
+}
+
+async function extractTextFromFile(file) {
+  const lower = (file.name || "").toLowerCase();
+  if (lower.endsWith(".pdf")) {
+    throw new Error("暂不支持直接解析 PDF（中文排版易乱码），请全选复制 PDF 文字或另存为 .docx 后上传");
+  }
+  if (lower.endsWith(".doc")) {
+    throw new Error("暂不支持旧版 .doc 格式，请在 Word/WPS 中另存为 .docx 后再上传");
+  }
+  if (lower.endsWith(".docx")) {
+    const entries = await readZipEntries(await file.arrayBuffer(), n => n === "word/document.xml");
+    if (!entries.length) throw new Error("未在 Word 文档中找到正文内容");
+    return extractXmlParagraphs(entries[0].text, "w:p", "w:t");
+  }
+  if (lower.endsWith(".pptx")) {
+    const entries = await readZipEntries(await file.arrayBuffer(), n => /^ppt\/slides\/slide\d+\.xml$/i.test(n));
+    entries.sort((a, b) => parseInt(a.name.match(/\d+/)[0]) - parseInt(b.name.match(/\d+/)[0]));
+    return entries.map((e, i) => {
+      const t = extractXmlParagraphs(e.text, "a:p", "a:t");
+      return t ? `【第${i + 1}页】\n${t}` : "";
+    }).filter(Boolean).join("\n\n");
+  }
+  const buf = await file.arrayBuffer();
+  let txt = new TextDecoder("utf-8").decode(buf);
+  if (txt.includes("\uFFFD")) {
+    try { txt = new TextDecoder("gbk").decode(buf); } catch (_) {}
+  }
+  if (lower.endsWith(".html") || lower.endsWith(".htm")) {
+    const d = new DOMParser().parseFromString(txt, "text/html");
+    return (d.body && d.body.innerText ? d.body.innerText : d.body?.textContent || txt).trim();
+  }
+  return txt.trim();
+}
+
+async function handleMaterialFiles(fileList) {
+  const ta = document.getElementById("userMaterial");
+  const tagWrap = document.getElementById("matFileTags");
+  let addedCount = 0;
+  for (const file of fileList) {
+    try {
+      const text = (await extractTextFromFile(file)).trim();
+      if (!text) { toast(`文件「${file.name}」未提取到文字内容`); continue; }
+      const prefix = ta.value.trim() ? "\n\n" : "";
+      ta.value = ta.value.trim() + prefix + `【来源文件：${file.name}】\n` + text;
+      const pill = document.createElement("span");
+      pill.className = "chip active";
+      pill.textContent = `📄 ${file.name}（${text.length}字）`;
+      tagWrap.appendChild(pill);
+      addedCount++;
+    } catch (err) {
+      toast(`${file.name}：${err.message}`, 5500);
+    }
+  }
+  if (addedCount > 0) toast(`已成功读取 ${addedCount} 个材料文件并填入输入框！`);
 }
 function saveLocalBank() { localStorage.setItem("geo_pro_bank_v1", JSON.stringify(state.bank)); updateHeaderBadges(); }
 function toast(msg, ms = 3200) {
